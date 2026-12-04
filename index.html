@@ -516,14 +516,98 @@
       padding: 10px;
     }
 
+    .media-frame.zoomable,
+    .proof-media.dashboard-shot,
+    .proof-media-duo figure {
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(42, 52, 58, 0.80);
+      color: #FAF9F3;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .media-frame.zoomable:hover .zoom-hint,
+    .proof-media.dashboard-shot:hover .zoom-hint,
+    .proof-media-duo figure:hover .zoom-hint {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+
     .proof-media.dashboard-shot {
-      padding: 8px;
+      padding: 0;
       background: #F1F5F9;
     }
 
     .proof-media.dashboard-shot img {
-      object-fit: contain;
-      border-radius: 6px;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+    }
+
+    /* Lightbox plein écran */
+    dialog.lightbox {
+      max-width: min(1160px, 95vw);
+      width: auto;
+      padding: 14px;
+      background: #1E262B;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      color: #FAF9F3;
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(15, 23, 28, 0.84);
+      backdrop-filter: blur(5px);
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: #E6E5D6;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FAF9F3;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: #F1F5F9;
     }
 
     .proof-media-duo {
@@ -922,8 +1006,9 @@
 
       <!-- Visuel Terrain Kornati (extrait du dossier présentation) -->
       <div class="hero-visual">
-        <div class="media-frame">
+        <div class="media-frame zoomable" data-zoom-src="assets/mesh-territoire.png" data-zoom-title="Architecture terrain : capteurs, rebonds multi-sauts et poste de pilotage" role="button" tabindex="0" aria-label="Agrandir le schéma territorial Kornati">
           <img src="assets/mesh-territoire.png" alt="Schéma territorial Kornati : capteurs en réseau maillé multi-sauts jusqu'au bureau" />
+          <span class="zoom-hint">🔍 Cliquer pour agrandir</span>
         </div>
         <div class="visual-caption">
           <span>Capteurs isolés → rebonds solaires multi-sauts → poste de pilotage</span>
@@ -1082,11 +1167,11 @@
       <div class="proof-grid">
         <div class="proof-card">
           <div class="proof-media proof-media-duo">
-            <figure>
+            <figure data-zoom-src="assets/capteur-solaire-face.jpg" data-zoom-title="Boîtier solaire étanche Kornati (vue 3/4 face)" role="button" tabindex="0" aria-label="Agrandir la photo vue 3/4 face du boîtier solaire">
               <img src="assets/capteur-solaire-face.jpg" alt="Module radio solaire étanche Kornati vu de 3/4 face avec panneau solaire et antenne LoRa" />
               <figcaption>Vue 3/4 face</figcaption>
             </figure>
-            <figure>
+            <figure data-zoom-src="assets/capteur-solaire-profil.jpg" data-zoom-title="Boîtier solaire étanche Kornati (vue de profil)" role="button" tabindex="0" aria-label="Agrandir la photo vue de profil du boîtier solaire">
               <img src="assets/capteur-solaire-profil.jpg" alt="Module radio solaire étanche Kornati vu de profil montrant le boîtier IP66 et l'antenne LoRa" />
               <figcaption>Vue de profil</figcaption>
             </figure>
@@ -1104,8 +1189,9 @@
         </div>
 
         <div class="proof-card">
-          <div class="proof-media dashboard-shot">
+          <div class="proof-media dashboard-shot" data-zoom-src="assets/dashboard-preview.jpg?v=2" data-zoom-title="Poste de pilotage web Kornati (carte LoRa, niveaux, relais et courbes RSSI/batterie)" role="button" tabindex="0" aria-label="Agrandir la capture du poste de pilotage Kornati">
             <img src="assets/dashboard-preview.jpg?v=2" alt="Capture d'écran du poste de pilotage Kornati montrant la carte du réseau LoRa, les capteurs, les relais et l'historique batterie/RSSI" />
+            <span class="zoom-hint">🔍 Cliquer pour voir en grand</span>
           </div>
           <div class="proof-body">
             <h3>Interface cartographique et poste de pilotage</h3>
@@ -1327,6 +1413,15 @@
     <button class="btn btn-outline btn-sm" id="close-legal" style="margin-top: 12px;">Fermer</button>
   </dialog>
 
+  <!-- Lightbox images -->
+  <dialog id="lightbox-dialog" class="lightbox" aria-label="Aperçu agrandi">
+    <div class="lightbox-top">
+      <strong id="lightbox-title"></strong>
+      <button type="button" class="lightbox-close" id="lightbox-close">Fermer (Échap)</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
+
   <!-- ==================== SCRIPTS (SUPABASE + TRACKING RGPD) ==================== -->
   <script>
     // =========================================================================
@@ -1352,6 +1447,30 @@
     const legalDialog = document.getElementById('legal-dialog');
     document.getElementById('open-legal').addEventListener('click', () => legalDialog.showModal());
     document.getElementById('close-legal').addEventListener('click', () => legalDialog.close());
+
+    // Lightbox images (clic + clavier + clic en dehors)
+    const lightboxDialog = document.getElementById('lightbox-dialog');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    function openLightbox(src, title) {
+      lightboxImg.src = src;
+      lightboxImg.alt = title || 'Aperçu agrandi';
+      lightboxTitle.textContent = title || '';
+      lightboxDialog.showModal();
+    }
+    document.querySelectorAll('[data-zoom-src]').forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.zoomSrc, el.dataset.zoomTitle));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(el.dataset.zoomSrc, el.dataset.zoomTitle);
+        }
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', () => lightboxDialog.close());
+    lightboxDialog.addEventListener('click', (e) => {
+      if (e.target === lightboxDialog) lightboxDialog.close();
+    });
 
     // Pré-sélection du segment depuis les boutons de la page
     function preselectSegment(val) {
