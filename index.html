@@ -844,14 +844,9 @@
       color: var(--text-muted);
     }
     .cov-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-    .cov-ring-80 {
-      width: 12px; height: 12px; border-radius: 50%;
-      border: 2px solid #D94E0F; background: rgba(247, 96, 25, 0.22);
-      display: inline-block;
-    }
     .cov-ring-100 {
       width: 12px; height: 12px; border-radius: 50%;
-      border: 2px dashed #3C4951; background: rgba(134, 139, 106, 0.14);
+      border: 2px solid #D94E0F; background: rgba(247, 96, 25, 0.22);
       display: inline-block;
     }
     .leaflet-tooltip.city-lbl {
@@ -1354,14 +1349,14 @@
           <p>Analyse topographique de votre parcelle ou site (relief, distances, obstacles) pour dimensionner le nombre exact de capteurs et relais nécessaires.</p>
         </div>
         <div class="price-card featured">
-          <div class="price-label">Étape 2 • Sans risque (80 km autour de Rennes)</div>
+          <div class="price-label">Étape 2 • Sans risque (100 km autour de Rennes)</div>
           <h3>Test terrain 15 jours</h3>
-          <p>Pose rapide d'un kit de démonstration sur une cuve ou un accès isolé dans un rayon de 80 km autour de Rennes pour valider la portée réelle avant tout engagement.</p>
+          <p>Pose rapide d'un kit de démonstration sur une cuve ou un accès isolé dans un rayon de 100 km autour de Rennes pour valider la portée réelle avant tout engagement.</p>
         </div>
         <div class="price-card">
           <div class="price-label">Étape 3 • Achat sec</div>
           <h3>Déploiement clé en main ou en kit</h3>
-          <p>Pose en personne dans un rayon de 80 km autour de Rennes (35, 22, 56, 53, 50) ou expédition pré-configurée prête à poser partout en France.</p>
+          <p>Pose en personne dans un rayon de 100 km autour de Rennes (35, 22, 56, 44, 53, 50) ou expédition pré-configurée prête à poser partout en France.</p>
         </div>
       </div>
 
@@ -1385,7 +1380,7 @@
         </p>
 
         <ul class="info-list">
-          <li><span>📍</span><span><strong>Basé à Rennes (35) :</strong> pose en personne dans un rayon de 80 km (35, 22, 56, 53, 50) et kits pré-configurés partout en France ou à l'international.</span></li>
+          <li><span>📍</span><span><strong>Basé à Rennes (35) :</strong> pose en personne dans un rayon de 100 km (35, 22, 56, 44, 53, 50) et kits pré-configurés partout en France ou à l'international.</span></li>
           <li><span>⚡</span><span><strong>Réponse sous 24 à 48h ouvrées</strong> directement par le concepteur technique du système.</span></li>
           <li><span>🔒</span><span><strong>Aucun démarchage abusif :</strong> vos coordonnées servent uniquement à répondre à votre demande.</span></li>
         </ul>
@@ -1393,12 +1388,11 @@
         <div class="coverage-box">
           <div class="coverage-title">
             <span>Zone d'intervention autour de Rennes</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--primary);">80 km sur site • rayon 100 km</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--primary);">rayon 100 km</span>
           </div>
           <div id="coverage-map" aria-label="Carte simple centrée sur Rennes avec un rayon de 100 km et les villes principales"></div>
           <div class="coverage-legend">
-            <span class="cov-item"><span class="cov-ring-80"></span> Pose en personne (80 km)</span>
-            <span class="cov-item"><span class="cov-ring-100"></span> Rayon 100 km</span>
+            <span class="cov-item"><span class="cov-ring-100"></span> Pose en personne (rayon 100 km autour de Rennes)</span>
           </div>
         </div>
 
@@ -1700,7 +1694,7 @@
     });
 
     // -------------------------------------------------------------------------
-    // 3. CARTE ZONE D'INTERVENTION AUTOUR DE RENNES (80 KM / 100 KM)
+    // 3. CARTE ZONE D'INTERVENTION AUTOUR DE RENNES (RAYON 100 KM)
     // -------------------------------------------------------------------------
     (function initCoverageMap() {
       const mapEl = document.getElementById('coverage-map');
@@ -1722,30 +1716,24 @@
 
       const circle100 = L.circle(rennes, {
         radius: 100000,
-        color: '#3C4951',
-        weight: 2,
-        dashArray: '6, 5',
-        fillColor: '#868B6A',
-        fillOpacity: 0.09
-      }).addTo(zoneMap);
-
-      L.circle(rennes, {
-        radius: 80000,
         color: '#D94E0F',
         weight: 2.2,
         fillColor: '#F76019',
-        fillOpacity: 0.14
+        fillOpacity: 0.13
       }).addTo(zoneMap);
 
-      zoneMap.fitBounds(circle100.getBounds(), { padding: [14, 14] });
+      zoneMap.fitBounds(circle100.getBounds(), {
+        paddingTopLeft: [18, 22],
+        paddingBottomRight: [18, 36]
+      });
 
       const cities = [
         { name: 'Rennes', lat: 48.1173, lon: -1.6778, dir: 'top', offset: [0, -6], center: true },
         { name: 'Saint-Malo', lat: 48.6493, lon: -2.0257, dir: 'top', offset: [0, -4] },
         { name: 'Avranches', lat: 48.6869, lon: -1.3568, dir: 'right', offset: [5, 0] },
         { name: 'Laval', lat: 48.0734, lon: -0.7700, dir: 'right', offset: [5, 0] },
-        { name: 'Nantes', lat: 47.2184, lon: -1.5536, dir: 'bottom', offset: [0, 4] },
-        { name: 'Vannes', lat: 47.6582, lon: -2.7608, dir: 'bottom', offset: [0, 4] },
+        { name: 'Nantes', lat: 47.2184, lon: -1.5536, dir: 'left', offset: [-5, 0] },
+        { name: 'Vannes', lat: 47.6582, lon: -2.7608, dir: 'left', offset: [-5, 0] },
         { name: 'Saint-Brieuc', lat: 48.5142, lon: -2.7600, dir: 'left', offset: [-5, 0] }
       ];
 
