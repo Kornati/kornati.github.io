@@ -520,6 +520,41 @@
       padding: 0;
     }
 
+    .proof-media-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 0;
+      background: #E6E5D6;
+    }
+
+    .proof-media-duo figure {
+      position: relative;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .proof-media-duo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .proof-media-duo figcaption {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(42, 52, 58, 0.78);
+      color: #FAF9F3;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
     .proof-media img {
       width: 100%;
       height: 100%;
@@ -837,7 +872,7 @@
 
         <div class="nav-ctas">
           <a href="#contact" class="btn btn-primary btn-sm nav-demo-desktop">Demander une démo</a>
-          <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer" class="btn btn-dashboard btn-sm">
+          <a href="./telemetry/" target="_blank" rel="noopener noreferrer" class="btn btn-dashboard btn-sm">
             <span class="live-dot" aria-hidden="true"></span>
             Accès poste de pilotage
           </a>
@@ -1040,8 +1075,15 @@
 
       <div class="proof-grid">
         <div class="proof-card">
-          <div class="proof-media">
-            <img src="assets/module-solaire.jpg" alt="Architecture du boîtier radio solaire étanche Kornati : antenne LoRa, panneau solaire, batterie 18650" />
+          <div class="proof-media proof-media-duo">
+            <figure>
+              <img src="assets/capteur-solaire-face.jpg" alt="Module radio solaire étanche Kornati vu de 3/4 face avec panneau solaire et antenne LoRa" />
+              <figcaption>Vue 3/4 face</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/capteur-solaire-profil.jpg" alt="Module radio solaire étanche Kornati vu de profil montrant le boîtier IP66 et l'antenne LoRa" />
+              <figcaption>Vue de profil</figcaption>
+            </figure>
           </div>
           <div class="proof-body">
             <h3>Boîtier Solaire Étanche Prêt à l'Emploi</h3>
@@ -1062,7 +1104,7 @@
           <div class="proof-body">
             <h3>Prototype Radio &amp; Poste de Pilotage Web</h3>
             <p>Capteur de niveau de cuve couplé à l'émetteur LoRa avec télémétrie en direct (niveau, tension batterie, RSSI / SNR) remontée sur la carte de supervision.</p>
-            <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer" class="proof-link">
+            <a href="./telemetry/" target="_blank" rel="noopener noreferrer" class="proof-link">
               Accéder au poste de pilotage client →
             </a>
             <div class="tech-tags">
@@ -1242,7 +1284,7 @@
     <div class="container footer-inner">
       <div>© <span id="year"></span> <strong>Kornati</strong> — Télémétrie Solaire Off-Grid &amp; Cartographie Souveraine • Rennes, Bretagne</div>
       <div class="footer-links">
-        <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer">Accès poste de pilotage</a>
+        <a href="./telemetry/" target="_blank" rel="noopener noreferrer">Accès poste de pilotage</a>
         <a id="open-legal">Mentions légales &amp; Confidentialité</a>
       </div>
     </div>

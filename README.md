@@ -1,6 +1,6 @@
-# Kornati — Landing Page
+# Kornati — Site Web & Poste de Pilotage
 
-Site vitrine public de **Kornati** (télémétrie solaire off-grid en réseau maillé LoRa, sans abonnement télécom).
+Dépôt unifié pour la vitrine et le portail client **Kornati** sur GitHub Pages :
 
-- **Landing page :** https://kornati.github.io/
-- **Poste de pilotage client (dépôt séparé `Kornati/telemetry`) :** https://kornati.github.io/telemetry/
+- **Landing page (`index.html` + `assets/`) :** https://kornati.github.io/
+- **Poste de pilotage télémétrie (`telemetry/index.html`) :** https://kornati.github.io/telemetry/
