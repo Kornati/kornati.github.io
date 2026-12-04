@@ -294,6 +294,55 @@
       color: var(--text-muted);
     }
 
+    /* Encart Constat terrain (issu de la fiche commerciale Kornati) */
+    .constat-box {
+      margin-top: 44px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: 0 10px 26px rgba(42, 52, 58, 0.05);
+    }
+    .constat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .constat-head strong {
+      font-size: 1.05rem;
+      color: var(--bg-dark);
+    }
+    .constat-head span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .constat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .constat-item {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+    }
+    .constat-item h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    .constat-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
     /* Carte visuelle Hero */
     .hero-visual {
       background: var(--bg-surface);
@@ -988,7 +1037,7 @@
 
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 1020px) {
-      .hero-grid, .cards-3, .proof-grid, .contact-grid, .pricing-strip {
+      .hero-grid, .constat-grid, .cards-3, .proof-grid, .contact-grid, .pricing-strip {
         grid-template-columns: 1fr;
       }
       .pillars-grid { grid-template-columns: 1fr 1fr; }
@@ -1045,7 +1094,7 @@
         </div>
         <h1>Rendre visible et pilotable <span>l’isolé</span>, sans 4G ni abonnement.</h1>
         <p class="hero-lead">
-          Kornati déploie des capteurs solaires longue portée en réseau maillé pour surveiller vos cuves, abreuvoirs, réserves DECI et accès isolés, même en fond de vallon, sous couvert forestier ou en zone blanche totale.
+          Kornati déploie des capteurs radio LoRa longue portée (868 MHz) 100 % autonomes à l'énergie solaire pour surveiller vos cuves, abreuvoirs, parcelles et accès isolés, même en fond de vallon boisé, dans un bâtiment métallique ou en zone blanche totale, sans réseau mobile ni passerelle Internet imposée.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Étudier mon terrain gratuitement</a>
@@ -1055,7 +1104,7 @@
         <div class="hero-specs">
           <div class="spec-item">
             <strong class="mono">0 € / mois</strong>
-            <span>Aucun forfait SIM ni opérateur télécom</span>
+            <span>Zéro forfait SIM ni licence cloud imposée</span>
           </div>
           <div class="spec-item">
             <strong class="mono">Multi-sauts</strong>
@@ -1063,7 +1112,7 @@
           </div>
           <div class="spec-item">
             <strong class="mono">CE / RED • AES-256</strong>
-            <span>Matériel étanche IP66 &amp; flux chiffrés</span>
+            <span>Boîtiers étanches IP66 &amp; flux chiffrés</span>
           </div>
         </div>
       </div>
@@ -1080,6 +1129,29 @@
         </div>
       </div>
     </div>
+
+    <div class="container">
+      <div class="constat-box">
+        <div class="constat-head">
+          <strong>Le constat sur le terrain</strong>
+          <span>En zone blanche, en fond de vallon ou dans un bâtiment métallique, les solutions connectées classiques montrent vite leurs limites :</span>
+        </div>
+        <div class="constat-grid">
+          <div class="constat-item">
+            <h3>Abonnements sans fin</h3>
+            <p>Cartes SIM, licences cloud annuelles et facturation par capteur alourdissent vos charges fixes année après année.</p>
+          </div>
+          <div class="constat-item">
+            <h3>Dépendance aux opérateurs</h3>
+            <p>Zones non couvertes, extinction programmée des réseaux 2G/3G et perte d'accès aux données en cas de coupure Internet.</p>
+          </div>
+          <div class="constat-item">
+            <h3>Applications dispersées</h3>
+            <p>Une plateforme pour l'eau, une autre pour la météo, une troisième pour les alarmes : Kornati réunit tout sur une carte unique.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ==================== CAS D'USAGE ==================== -->
@@ -1089,7 +1161,7 @@
         <span class="section-kicker">Une plateforme modulaire, plusieurs métiers</span>
         <h2>Un même boîtier solaire prêt à poser, adapté à chaque capteur terrain</h2>
         <p class="section-sub">
-          Notre architecture agnostique accepte la quasi-totalité des capteurs industriels et rassemble toutes vos remontées sur une seule interface cartographique.
+          Notre architecture agnostique accepte la quasi-totalité des capteurs industriels et rassemble toutes vos remontées (niveaux, alertes, état des batteries) sur une carte unique et lisible.
         </p>
       </div>
 
@@ -1098,24 +1170,24 @@
         <article class="card">
           <div class="card-icon">💧</div>
           <h3>Agriculture &amp; élevage</h3>
-          <p>Supprimez les tournées quotidiennes en tracteur ou pick-up pour vérifier vos points d'eau en pâturages éloignés ou en fonds de vallon.</p>
+          <p>Supprimez les tournées quotidiennes de vérification et prévenez les ruptures d'eau au pâturage sur vos parcelles éloignées ou en fonds de vallon.</p>
           <ul>
-            <li>Niveau d'eau des abreuvoirs et citernes</li>
-            <li>Suivi des cuves GNR et engrais liquides</li>
-            <li>Humidité du sol et microclimat parcellaire</li>
-            <li>Alertes instantanées en cas de baisse anormale</li>
+            <li>Niveau d'eau (abreuvoirs en pâture, citernes, cuves GNR/engrais)</li>
+            <li>Humidité du sol multi-horizons et microclimat</li>
+            <li>État de charge des batteries et qualité radio</li>
+            <li>Notifications instantanées en cas de baisse anormale</li>
           </ul>
         </article>
 
         <!-- Carte 2 : Collectivités -->
         <article class="card">
           <div class="card-icon">🚒</div>
-          <h3>Collectivités &amp; gestion de l'eau</h3>
-          <p>Un déploiement rapide, sans génie civil ni raccordement électrique, pensé pour les communes rurales et syndicats de bassin.</p>
+          <h3>Collectivités &amp; syndicats</h3>
+          <p>Suivi centralisé des réserves communales sans génie civil ni raccordement électrique ou 4G, pensé pour les communes rurales et syndicats de bassin.</p>
           <ul>
             <li>Suivi continu des réserves incendie (bâches DECI)</li>
             <li>Suivi indicatif de niveau de cours d'eau et ouvrages</li>
-            <li>Tableau de bord partagé pour les services techniques</li>
+            <li>Carte partagée pour vos services avec accès cloisonnés</li>
             <li>Pas d'appel d'offres lourd ni d'abonnement cloud imposé</li>
           </ul>
         </article>
@@ -1124,12 +1196,12 @@
         <article class="card">
           <div class="card-icon">🛡️</div>
           <h3>Sécurité &amp; sites isolés</h3>
-          <p>Protégez hangars agricoles, chemins d'accès boisés, chantiers, écuries ou concessions hors couverture Wi-Fi/4G.</p>
+          <p>Recevez une alerte discrète dès qu'un véhicule entre sur une voie isolée, un hangar ou un chantier, avant même l'arrivée aux bâtiments.</p>
           <ul>
-            <li>Détection magnétique enterrée de véhicules sur chemin</li>
-            <li>Détection périmétrique discrète sur accès isolés</li>
+            <li>Détection magnétique enterrée de véhicules sur chemin d'accès</li>
+            <li>Détection périmétrique discrète hors couverture Wi-Fi/4G</li>
             <li>Couplage possible avec caméras solaires autonomes</li>
-            <li>Alerte avant même l'arrivée aux bâtiments</li>
+            <li>Fonctionne 24h/24 sans infrastructure télécom</li>
           </ul>
         </article>
       </div>
@@ -1198,20 +1270,20 @@
 
       <div class="pillars-grid">
         <div class="pillar">
-          <h4>Routage auto-cicatrisant</h4>
-          <p>Protocole optimisé : mode silencieux (non-flooding) avec bascule de secours automatique si un relais est masqué.</p>
+          <h4>Routage maillé auto-cicatrisant</h4>
+          <p>Si une colline, un talus ou un bois masque la liaison directe, un relais solaire intermédiaire achemine le signal, avec bascule de secours automatique.</p>
         </div>
         <div class="pillar">
-          <h4>Vos données : en local ou à distance</h4>
-          <p>2 options au choix : tout reste 100 % en local sur votre ordinateur, ou vous l'hébergez dans notre base sécurisée pour surveiller vos sites hors du bureau.</p>
+          <h4>Base locale ou accès distant</h4>
+          <p>Zéro abonnement imposé : vos données sont collectées sur votre base locale (SQLite) sans Internet, ou sur votre espace privé sécurisé (comptes dédiés et accès cloisonnés).</p>
         </div>
         <div class="pillar">
           <h4>Autonomie 4 saisons</h4>
-          <p>Électronique très basse consommation couplée à un panneau solaire ETFE et accus Li-Ion 18650, conçue pour tenir l'hiver breton.</p>
+          <p>Électronique très basse consommation couplée à un panneau solaire haute efficacité et accu Li-Ion 18650, conçue pour tenir même au cœur de l'hiver breton.</p>
         </div>
         <div class="pillar">
-          <h4>Évolutif sans surcoût</h4>
-          <p>La base est déjà installée ? Ajoutez un nouveau capteur ou un relais solaire quand vous voulez, sans jamais payer une nouvelle SIM.</p>
+          <h4>Architecture modulaire</h4>
+          <p>Démarrez avec une base et 1 ou 2 capteurs, puis ajoutez de nouveaux points de mesure ou relais à tout moment sans surcoût mensuel ni nouvelle carte SIM.</p>
         </div>
       </div>
     </div>
@@ -1258,16 +1330,16 @@
             <span class="zoom-hint">🔍 Cliquer pour voir en grand</span>
           </div>
           <div class="proof-body">
-            <h3>Interface cartographique et poste de pilotage</h3>
-            <p>Suivez en un coup d'œil vos niveaux d'eau, l'état des relais solaires, la tension des batteries et la qualité radio (RSSI/SNR) sur carte et graphique.</p>
+            <h3>Une carte unique et lisible</h3>
+            <p>Visualisez sur PC ou smartphone l'état de tous vos points de mesure (niveaux d'eau, relais solaires, charge batterie, qualité radio RSSI/SNR) avec notifications instantanées.</p>
             <a href="./telemetry/" target="_blank" rel="noopener noreferrer" class="proof-link">
               Accéder au poste de pilotage client →
             </a>
             <div class="tech-tags">
               <span class="tag">Carte interactive</span>
               <span class="tag">Historique batterie &amp; RSSI</span>
-              <span class="tag">Alertes hors ligne</span>
-              <span class="tag">Accès sécurisé RLS</span>
+              <span class="tag">Notifications &amp; hors ligne</span>
+              <span class="tag">Cloisonnement RLS</span>
             </div>
           </div>
         </div>
@@ -1304,7 +1376,7 @@
         <span class="section-kicker">Même en zone couverte par la 4G</span>
         <h2>Pourquoi choisir Kornati face aux capteurs 4G ou LoRaWAN classiques ?</h2>
         <p class="section-sub">
-          Au-delà des zones blanches, l'architecture locale élimine les abonnements récurrents et le risque d'obsolescence opérateur (fin des réseaux 2G/3G).
+          Au-delà des zones blanches et des bâtiments métalliques, l'architecture Kornati supprime les abonnements récurrents, l'éparpillement des applis et le risque de coupure réseau (fin 2G/3G ou coupure Internet).
         </p>
       </div>
 
@@ -1320,23 +1392,28 @@
           <tbody>
             <tr>
               <td><strong>Modèle financier</strong></td>
-              <td>Matériel + abonnements SIM / cloud chaque année</td>
-              <td class="col-kornati">Achat sec du matériel, 0 € d'abonnement télécom</td>
+              <td>Matériel + cartes SIM, licences cloud annuelles et facturation par capteur</td>
+              <td class="col-kornati">Vous achetez votre équipement une seule fois, 0 € d'abonnement télécom</td>
             </tr>
             <tr>
-              <td><strong>Fonds de vallon et zone blanche</strong></td>
-              <td>Coupure signal ou seconde passerelle coûteuse</td>
-              <td class="col-kornati">Relais solaire léger multi-sauts sur crête ou arbre</td>
+              <td><strong>Vallon, bois et bâtiment métallique</strong></td>
+              <td>Zone blanche, blocage métallique ou seconde passerelle coûteuse</td>
+              <td class="col-kornati">Relais solaire multi-sauts avec bascule de secours automatique</td>
+            </tr>
+            <tr>
+              <td><strong>Applications et supervision</strong></td>
+              <td>Applis dispersées (une pour l'eau, une autre pour la météo ou les alarmes)</td>
+              <td class="col-kornati">Une carte unique : niveaux, sol, accès, batteries et alertes instantanées</td>
             </tr>
             <tr>
               <td><strong>Ajout d'un capteur supplémentaire</strong></td>
               <td>Nouvelle carte SIM ou palier SaaS plus élevé</td>
-              <td class="col-kornati">Uniquement le prix du nouveau nœud</td>
+              <td class="col-kornati">Démarrez avec 1 ou 2 capteurs, ajoutez les suivants sans surcoût mensuel</td>
             </tr>
             <tr>
-              <td><strong>Pérennité et hébergement</strong></td>
-              <td>Dépendant d'un opérateur (fin 2G/3G) et d'un cloud tiers</td>
-              <td class="col-kornati">Bande libre 868 MHz + choix libre (100 % en local sur PC ou accès distant sécurisé)</td>
+              <td><strong>Pérennité et coupure Internet</strong></td>
+              <td>Dépendant d'un opérateur (fin 2G/3G) et perte d'accès si coupure Internet</td>
+              <td class="col-kornati">Bande libre 868 MHz + base locale SQLite (hors ligne possible) ou accès distant sécurisé</td>
             </tr>
           </tbody>
         </table>
@@ -1345,18 +1422,18 @@
       <div class="pricing-strip">
         <div class="price-card">
           <div class="price-label">Étape 1 • Gratuit</div>
-          <h3>Diagnostic radio et terrain</h3>
+          <h3>Étude radio et terrain</h3>
           <p>Analyse topographique de votre parcelle ou site (relief, distances, obstacles) pour dimensionner le nombre exact de capteurs et relais nécessaires.</p>
         </div>
         <div class="price-card featured">
           <div class="price-label">Étape 2 • Sans risque (100 km autour de Rennes)</div>
-          <h3>Test terrain 15 jours</h3>
+          <h3>Démonstration terrain 15 jours</h3>
           <p>Pose rapide d'un kit de démonstration sur une cuve ou un accès isolé dans un rayon de 100 km autour de Rennes pour valider la portée réelle avant tout engagement.</p>
         </div>
         <div class="price-card">
           <div class="price-label">Étape 3 • Achat sec</div>
-          <h3>Déploiement clé en main ou en kit</h3>
-          <p>Pose en personne dans un rayon de 100 km autour de Rennes (35, 22, 56, 44, 53, 50) ou expédition pré-configurée prête à poser partout en France.</p>
+          <h3>Pose clé en main ou en kit</h3>
+          <p>Pose du matériel prêt à l'emploi, paramétrage de votre carte de supervision et accompagnement dans un rayon de 100 km autour de Rennes (35, 22, 56, 44, 53, 50), ou expédition pré-configurée partout en France.</p>
         </div>
       </div>
 
