@@ -7,7 +7,7 @@
   <meta name="description" content="Surveillez vos cuves, abreuvoirs, réserves DECI et accès isolés en zone blanche grâce au réseau radio LoRa maillé solaire Kornati. Zéro carte SIM, zéro abonnement opérateur, souveraineté totale." />
   <meta name="theme-color" content="#F0F0E4" />
 
-  <link rel="icon" type="image/png" href="assets/logo-kornati.png" />
+  <link rel="icon" type="image/png" href="assets/favicon-k.png" />
 
   <!-- Open Graph (aperçu LinkedIn / WhatsApp / Messenger) -->
   <meta property="og:type" content="website" />
@@ -20,6 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS & JS (Carte de zone Rennes 100 km) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <!-- Client Supabase JS v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -804,6 +808,71 @@
     }
     .founder-card strong { color: var(--bg-dark); display: block; font-size: 0.96rem; margin-bottom: 4px; }
 
+    /* Carte zone d'intervention Rennes */
+    .coverage-box {
+      margin: 20px 0 22px;
+      padding: 14px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .coverage-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #coverage-map {
+      width: 100%;
+      height: 270px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #E6E5D6;
+      z-index: 1;
+    }
+    .coverage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .cov-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .cov-ring-80 {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid #D94E0F; background: rgba(247, 96, 25, 0.22);
+      display: inline-block;
+    }
+    .cov-ring-100 {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px dashed #3C4951; background: rgba(134, 139, 106, 0.14);
+      display: inline-block;
+    }
+    .leaflet-tooltip.city-lbl {
+      background: rgba(250, 249, 243, 0.92);
+      border: 1px solid rgba(60, 73, 81, 0.22);
+      border-radius: 4px;
+      color: #2A343A;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 5px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .leaflet-tooltip.city-lbl::before { display: none; }
+    .leaflet-tooltip.city-lbl-center {
+      background: #3C4951;
+      color: #FAF9F3;
+      border-color: #3C4951;
+      font-weight: 700;
+    }
+
     form {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -1285,14 +1354,14 @@
           <p>Analyse topographique de votre parcelle ou site (relief, distances, obstacles) pour dimensionner le nombre exact de capteurs et relais nécessaires.</p>
         </div>
         <div class="price-card featured">
-          <div class="price-label">Étape 2 • Sans risque (Bretagne)</div>
+          <div class="price-label">Étape 2 • Sans risque (80 km autour de Rennes)</div>
           <h3>Test terrain 15 jours</h3>
-          <p>Pose rapide d'un kit de démonstration sur une cuve ou un accès isolé pour valider la portée réelle et l'interface avant tout engagement.</p>
+          <p>Pose rapide d'un kit de démonstration sur une cuve ou un accès isolé dans un rayon de 80 km autour de Rennes pour valider la portée réelle avant tout engagement.</p>
         </div>
         <div class="price-card">
           <div class="price-label">Étape 3 • Achat sec</div>
-          <h3>Déploiement clé en main</h3>
-          <p>Matériel assemblé, installation sur site en Bretagne (35 / 56 / 22) ou livraison pré-configurée. Devis transparent sans abonnement opérateur caché.</p>
+          <h3>Déploiement clé en main ou en kit</h3>
+          <p>Pose en personne dans un rayon de 80 km autour de Rennes (35, 22, 56, 53, 50) ou expédition pré-configurée prête à poser partout en France.</p>
         </div>
       </div>
 
@@ -1316,10 +1385,22 @@
         </p>
 
         <ul class="info-list">
-          <li><span>📍</span><span><strong>Basé à Rennes (35) :</strong> interventions directes en Bretagne (Ille-et-Vilaine, Morbihan, Côtes-d'Armor) et études à distance en France ou à l'international.</span></li>
+          <li><span>📍</span><span><strong>Basé à Rennes (35) :</strong> pose en personne dans un rayon de 80 km (35, 22, 56, 53, 50) et kits pré-configurés partout en France ou à l'international.</span></li>
           <li><span>⚡</span><span><strong>Réponse sous 24 à 48h ouvrées</strong> directement par le concepteur technique du système.</span></li>
           <li><span>🔒</span><span><strong>Aucun démarchage abusif :</strong> vos coordonnées servent uniquement à répondre à votre demande.</span></li>
         </ul>
+
+        <div class="coverage-box">
+          <div class="coverage-title">
+            <span>Zone d'intervention autour de Rennes</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--primary);">80 km sur site • rayon 100 km</span>
+          </div>
+          <div id="coverage-map" aria-label="Carte simple centrée sur Rennes avec un rayon de 100 km et les villes principales"></div>
+          <div class="coverage-legend">
+            <span class="cov-item"><span class="cov-ring-80"></span> Pose en personne (80 km)</span>
+            <span class="cov-item"><span class="cov-ring-100"></span> Rayon 100 km</span>
+          </div>
+        </div>
 
         <div class="founder-card">
           <strong>Christopher Crovetto, fondateur de Kornati</strong>
@@ -1617,6 +1698,80 @@
         submitBtn.textContent = 'Envoyer ma demande d’étude gratuite';
       }
     });
+
+    // -------------------------------------------------------------------------
+    // 3. CARTE ZONE D'INTERVENTION AUTOUR DE RENNES (80 KM / 100 KM)
+    // -------------------------------------------------------------------------
+    (function initCoverageMap() {
+      const mapEl = document.getElementById('coverage-map');
+      if (!mapEl || typeof L === 'undefined') return;
+
+      const rennes = [48.1173, -1.6778];
+      const zoneMap = L.map('coverage-map', {
+        center: rennes,
+        zoom: 7,
+        scrollWheelZoom: false,
+        attributionControl: true
+      });
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {
+        maxZoom: 13,
+        minZoom: 6,
+        attribution: '© OpenStreetMap • CARTO'
+      }).addTo(zoneMap);
+
+      const circle100 = L.circle(rennes, {
+        radius: 100000,
+        color: '#3C4951',
+        weight: 1.8,
+        dashArray: '6, 5',
+        fillColor: '#868B6A',
+        fillOpacity: 0.08
+      }).addTo(zoneMap);
+
+      L.circle(rennes, {
+        radius: 80000,
+        color: '#D94E0F',
+        weight: 2,
+        fillColor: '#F76019',
+        fillOpacity: 0.11
+      }).addTo(zoneMap);
+
+      zoneMap.fitBounds(circle100.getBounds(), { padding: [18, 18] });
+
+      const cities = [
+        { name: 'Rennes', lat: 48.1173, lon: -1.6778, dir: 'top', center: true },
+        { name: 'Vitré', lat: 48.1235, lon: -1.2104, dir: 'bottom' },
+        { name: 'Fougères', lat: 48.3526, lon: -1.1998, dir: 'top' },
+        { name: 'Dinan', lat: 48.4557, lon: -2.0501, dir: 'left' },
+        { name: 'Redon', lat: 47.6512, lon: -2.0842, dir: 'bottom' },
+        { name: 'Châteaubriant', lat: 47.7176, lon: -1.3758, dir: 'right' },
+        { name: 'Saint-Malo', lat: 48.6493, lon: -2.0257, dir: 'top' },
+        { name: 'Laval', lat: 48.0734, lon: -0.7700, dir: 'right' },
+        { name: 'Avranches', lat: 48.6869, lon: -1.3568, dir: 'right' },
+        { name: 'Saint-Brieuc', lat: 48.5142, lon: -2.7600, dir: 'left' },
+        { name: 'Pontivy', lat: 48.0685, lon: -2.9665, dir: 'left' },
+        { name: 'Vannes', lat: 47.6582, lon: -2.7608, dir: 'bottom' },
+        { name: 'Nantes', lat: 47.2184, lon: -1.5536, dir: 'bottom' }
+      ];
+
+      cities.forEach(c => {
+        L.circleMarker([c.lat, c.lon], {
+          radius: c.center ? 6 : 3.5,
+          fillColor: c.center ? '#D94E0F' : '#3C4951',
+          color: '#FAF9F3',
+          weight: c.center ? 2 : 1.5,
+          fillOpacity: 1
+        })
+        .bindTooltip(c.name, {
+          permanent: true,
+          direction: c.dir,
+          offset: c.center ? [0, -6] : [0, 0],
+          className: c.center ? 'city-lbl city-lbl-center' : 'city-lbl'
+        })
+        .addTo(zoneMap);
+      });
+    })();
   </script>
 </body>
 </html>
