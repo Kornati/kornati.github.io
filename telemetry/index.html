@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kornati — Portail Client Télémétrie</title>
+  <title>Kornati | Portail client télémétrie</title>
 
   <!-- Leaflet CSS (Cartographie) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -182,19 +182,19 @@
     <!-- Bandeau KPI -->
     <div class="kpi-row">
       <div class="kpi-card">
-        <div class="kpi-lbl">Nœuds Capteurs</div>
+        <div class="kpi-lbl">Nœuds capteurs</div>
         <div class="kpi-val" id="kpiTotal">-</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-lbl">Relais Solaire(s)</div>
+        <div class="kpi-lbl">Relais solaire(s)</div>
         <div class="kpi-val" id="kpiRelays" style="color:var(--relay);">-</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-lbl">État des Niveaux</div>
+        <div class="kpi-lbl">État des niveaux</div>
         <div class="kpi-val" id="kpiAlerts">-</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-lbl">Dernière Trame Reçue</div>
+        <div class="kpi-lbl">Dernière trame reçue</div>
         <div class="kpi-val" id="kpiLastTime" style="font-size:1.15rem;">-</div>
       </div>
     </div>
@@ -205,7 +205,7 @@
       <div>
         <div class="panel">
           <div class="panel-header">
-            <h3 class="panel-title">Carte du Réseau LoRa (Base, Relais & Nœuds Émetteurs)</h3>
+            <h3 class="panel-title">Carte du réseau LoRa (base, relais &amp; nœuds émetteurs)</h3>
             <span style="font-size:0.78rem; color:var(--muted);">Cliquer sur un point pour son ID</span>
           </div>
           <div id="map"></div>
@@ -213,14 +213,14 @@
             <span class="legend-item"><span class="dot" style="background:#2563eb;"></span> Base</span>
             <span class="legend-item"><span class="dot" style="background:#7c3aed;"></span> Relais LoRa</span>
             <span class="legend-item"><span class="dot" style="background:#16a34a;"></span> Cuve OK</span>
-            <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> Cuve Vide</span>
+            <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> Cuve vide</span>
             <span class="legend-item"><span class="dot-offline"></span> Hors ligne (&gt; 2h01)</span>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h3 class="panel-title">Historique Batterie (V) & Signal Radio (RSSI)</h3>
+            <h3 class="panel-title">Historique batterie (V) &amp; signal radio (RSSI)</h3>
             <select id="chartNodeSelect" style="width:auto; padding:6px 10px;" onchange="updateChart()"></select>
           </div>
           <canvas id="telemetryChart" height="115"></canvas>
@@ -231,7 +231,7 @@
       <div>
         <div class="panel">
           <div class="panel-header">
-            <h3 class="panel-title">État des Capteurs en Temps Réel</h3>
+            <h3 class="panel-title">État des capteurs en temps réel</h3>
             <span style="font-size:0.75rem; color:var(--muted);">Cliquer pour centrer</span>
           </div>
           <div id="nodesContainer"></div>
@@ -239,7 +239,7 @@
 
         <div class="panel">
           <div class="panel-header">
-            <h3 class="panel-title">Relais Solaires LoRa</h3>
+            <h3 class="panel-title">Relais solaires LoRa</h3>
             <span style="font-size:0.75rem; color:var(--muted);">Cliquer pour centrer</span>
           </div>
           <div id="relaysContainer"></div>
@@ -247,7 +247,7 @@
 
         <div class="panel">
           <div class="panel-header">
-            <h3 class="panel-title">Dernières Mesures Reçues</h3>
+            <h3 class="panel-title">Dernières mesures reçues</h3>
           </div>
           <div class="table-wrap">
             <table>
@@ -368,7 +368,7 @@
     if (stErr) console.error("Erreur lecture stations:", stErr.message);
     stationsList = stData || [];
     if (stationsList.length > 0) {
-      document.getElementById('exploitationName').innerText = stationsList[0].nom_exploitation || "Exploitation Connectée";
+      document.getElementById('exploitationName').innerText = stationsList[0].nom_exploitation || "Exploitation connectée";
     }
 
     // B. Lecture des nœuds émetteurs de cuves déclarés dans noeuds_cuves
@@ -412,7 +412,7 @@
     if (!routePath) return "Direct";
     if (routePath === "FLOOD") return "Via Flooding";
     const ids = String(routePath).split(',').map(s => '#' + s.trim());
-    return "Via Relais " + ids.join(' → ');
+    return "Via relais " + ids.join(' → ');
   }
 
   function renderDashboard() {
@@ -457,7 +457,7 @@
       kpiAlertsEl.innerText = "Tous OK";
       kpiAlertsEl.style.color = "var(--ok)";
     } else if (allNodeIds.length > 0) {
-      kpiAlertsEl.innerText = alertCount + " Alerte(s)";
+      kpiAlertsEl.innerText = alertCount + " alerte(s)";
       kpiAlertsEl.style.color = "var(--danger)";
     }
 
@@ -473,7 +473,7 @@
       container.innerHTML = allNodeIds.map(id => {
         const cfg = noeudsMap[id] || {};
         const m = latestByNode[id];
-        const nom = cfg.nom || `Nœud Capteur #${id}`;
+        const nom = cfg.nom || `Nœud capteur #${id}`;
         const mat = cfg.materiel || "Émetteur LoRa";
         const type = (cfg.type_noeud || "cuve").toUpperCase();
 
@@ -525,7 +525,7 @@
       relaysContainer.innerHTML = allRelayIds.map(id => {
         const cfg = relaisMap[id] || {};
         const r = latestByRelay[id];
-        const nom = cfg.nom || `Relais Solaire #${id}`;
+        const nom = cfg.nom || `Relais solaire #${id}`;
         const hexId = '0x' + id.toString(16).toUpperCase();
 
         if (!r) {
@@ -620,7 +620,7 @@
       }).addTo(markersLayer);
 
       baseMarker.bindPopup(`
-        <strong>📡 Station Base (Heltec V3)</strong><br>
+        <strong>📡 Station base (Heltec V3)</strong><br>
         ID LoRa : <strong>161 (0xA1)</strong><br>
         Exploitation : ${baseStation.nom_exploitation || '-'}<br>
         Coordonnées : ${Number(baseStation.lat).toFixed(5)}, ${Number(baseStation.lon).toFixed(5)}
@@ -644,7 +644,7 @@
       let distText = "";
       if (baseLatLng) {
         const distMeters = Math.round(map.distance(baseLatLng, relayLatLng));
-        distText = `<br>Distance Base : <strong>${distMeters} m</strong>`;
+        distText = `<br>Distance base : <strong>${distMeters} m</strong>`;
         L.polyline([baseLatLng, relayLatLng], {
           color: "#7c3aed", weight: 2.5, dashArray: "4, 6", opacity: 0.85
         }).addTo(markersLayer);
@@ -709,7 +709,7 @@
       let distText = "";
       if (baseLatLng) {
         const distMeters = Math.round(map.distance(baseLatLng, nodeLatLng));
-        distText = `<br>Distance Base : <strong>${distMeters} m</strong>`;
+        distText = `<br>Distance base : <strong>${distMeters} m</strong>`;
       }
 
       const routeLabel = formatRouteLabel(m ? m.route_path : null);
@@ -778,7 +778,7 @@
         labels: labels,
         datasets: [
           {
-            label: 'Tension Batterie (V)',
+            label: 'Tension batterie (V)',
             data: vbatValues,
             borderColor: '#16a34a',
             backgroundColor: 'rgba(22, 163, 74, 0.1)',

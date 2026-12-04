@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kornati — Télémétrie Solaire Off-Grid &amp; Surveillance sans Abonnement</title>
+  <title>Kornati : télémétrie solaire off-grid et surveillance sans abonnement</title>
   <meta name="description" content="Surveillez vos cuves, abreuvoirs, réserves DECI et accès isolés en zone blanche grâce au réseau radio LoRa maillé solaire Kornati. Zéro carte SIM, zéro abonnement opérateur, souveraineté totale." />
   <meta name="theme-color" content="#F0F0E4" />
 
@@ -12,7 +12,7 @@
   <!-- Open Graph (aperçu LinkedIn / WhatsApp / Messenger) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kornati.github.io/" />
-  <meta property="og:title" content="Kornati — Télémétrie Solaire Off-Grid &amp; Sécurité en Zone Blanche" />
+  <meta property="og:title" content="Kornati : télémétrie solaire off-grid et sécurité en zone blanche" />
   <meta property="og:description" content="Rendre visible, cartographiable et pilotable l'isolé. Réseau radio LoRa maillé solaire, sans 4G ni abonnement mensuel." />
   <meta property="og:image" content="https://kornati.github.io/assets/mesh-territoire.png" />
 
@@ -26,7 +26,7 @@
 
   <style>
     /* =========================================================================
-       THÈME KORNATI — Charte extraite de Kornati_presentation_102026.pptx
+       THÈME KORNATI : charte extraite de Kornati_presentation_102026.pptx
        ========================================================================= */
     :root {
       --bg-main: #F0F0E4;         /* Fond parchemin topographique PPT */
@@ -516,8 +516,14 @@
       padding: 10px;
     }
 
-    .proof-media.no-pad {
-      padding: 0;
+    .proof-media.dashboard-shot {
+      padding: 8px;
+      background: #F1F5F9;
+    }
+
+    .proof-media.dashboard-shot img {
+      object-fit: contain;
+      border-radius: 6px;
     }
 
     .proof-media-duo {
@@ -887,15 +893,15 @@
       <div>
         <div class="badge">
           <span class="badge-dot"></span>
-          Télémétrie Radio LoRa Solaire • 100 % Autonome
+          Télémétrie radio LoRa solaire • 100 % autonome
         </div>
         <h1>Rendre visible et pilotable <span>l’isolé</span>, sans 4G ni abonnement.</h1>
         <p class="hero-lead">
-          Kornati déploie des capteurs solaires longue portée en réseau maillé pour surveiller vos cuves, abreuvoirs, réserves DECI et accès isolés — même en fond de vallon, sous couvert forestier ou en zone blanche totale.
+          Kornati déploie des capteurs solaires longue portée en réseau maillé pour surveiller vos cuves, abreuvoirs, réserves DECI et accès isolés, même en fond de vallon, sous couvert forestier ou en zone blanche totale.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Étudier mon terrain gratuitement</a>
-          <a href="#architecture" class="btn btn-outline">Voir l'architecture Mesh</a>
+          <a href="#architecture" class="btn btn-outline">Voir l'architecture mesh</a>
         </div>
 
         <div class="hero-specs">
@@ -942,12 +948,12 @@
         <!-- Carte 1 : Agriculture -->
         <article class="card">
           <div class="card-icon">💧</div>
-          <h3>Agriculture &amp; Élevage</h3>
+          <h3>Agriculture &amp; élevage</h3>
           <p>Supprimez les tournées quotidiennes en tracteur ou pick-up pour vérifier vos points d'eau en pâturages éloignés ou en fonds de vallon.</p>
           <ul>
             <li>Niveau d'eau des abreuvoirs et citernes</li>
             <li>Suivi des cuves GNR et engrais liquides</li>
-            <li>Humidité du sol &amp; microclimat parcellaire</li>
+            <li>Humidité du sol et microclimat parcellaire</li>
             <li>Alertes instantanées en cas de baisse anormale</li>
           </ul>
         </article>
@@ -955,20 +961,20 @@
         <!-- Carte 2 : Collectivités -->
         <article class="card">
           <div class="card-icon">🚒</div>
-          <h3>Collectivités &amp; Gestion de l'eau</h3>
+          <h3>Collectivités &amp; gestion de l'eau</h3>
           <p>Un déploiement rapide, sans génie civil ni raccordement électrique, pensé pour les communes rurales et syndicats de bassin.</p>
           <ul>
             <li>Suivi continu des réserves incendie (bâches DECI)</li>
-            <li>Suivi indicatif de niveau de cours d'eau &amp; ouvrages</li>
+            <li>Suivi indicatif de niveau de cours d'eau et ouvrages</li>
             <li>Tableau de bord partagé pour les services techniques</li>
-            <li>Pas d'appel d'offres lourd ni d'abonnement Cloud imposé</li>
+            <li>Pas d'appel d'offres lourd ni d'abonnement cloud imposé</li>
           </ul>
         </article>
 
         <!-- Carte 3 : Sécurité -->
         <article class="card">
           <div class="card-icon">🛡️</div>
-          <h3>Sécurité &amp; Sites Isolés</h3>
+          <h3>Sécurité &amp; sites isolés</h3>
           <p>Protégez hangars agricoles, chemins d'accès boisés, chantiers, écuries ou concessions hors couverture Wi-Fi/4G.</p>
           <ul>
             <li>Détection magnétique enterrée de véhicules sur chemin</li>
@@ -981,8 +987,8 @@
 
       <div class="sig-banner">
         <div>
-          <strong>En développement avancé : SIG Tactique Bidirectionnel Hors-Ligne</strong>
-          <p>Édition cartographique directe sur le terrain (QField / QGIS / PostGIS) synchronisée par ondes radio LoRa entre équipes et poste de commandement, sans aucune connexion Internet — pour la forêt, les grands domaines et la résilience territoriale.</p>
+          <strong>En développement avancé : SIG tactique bidirectionnel hors-ligne</strong>
+          <p>Édition cartographique directe sur le terrain (QField / QGIS / PostGIS) synchronisée par ondes radio LoRa entre équipes et poste de commandement, sans aucune connexion Internet : pour la forêt, les grands domaines et la résilience territoriale.</p>
         </div>
         <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSegment('sig_tactique')">En savoir plus</a>
       </div>
@@ -993,7 +999,7 @@
   <section id="architecture">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Pourquoi le LoRa Maillé change la donne</span>
+        <span class="section-kicker">Pourquoi le LoRa maillé change la donne</span>
         <h2>Là où la 4G et le LoRaWAN décrochent, le signal saute l'obstacle</h2>
         <p class="section-sub">
           Les points d'eau et accès isolés se trouvent presque toujours dans les points bas (talwegs, bois, bâtiments métalliques). Nos relais solaires contournent le relief automatiquement.
@@ -1005,7 +1011,7 @@
         <svg class="arch-svg" viewBox="0 0 985 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma réseau radio LoRa maillé Kornati">
           <!-- Relief / Colline -->
           <path d="M210 205 Q415 55 605 205" fill="rgba(134, 139, 106, 0.14)" stroke="#868B6A" stroke-width="2" stroke-dasharray="6 6"/>
-          <text x="415" y="192" fill="#525F67" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Colline / Bois / Zone blanche</text>
+          <text x="415" y="192" fill="#525F67" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Colline / bois / zone blanche</text>
 
           <!-- Liens radio -->
           <path d="M185 130 Q250 55 335 55" stroke="#F76019" stroke-width="2.5" stroke-dasharray="6 5"/>
@@ -1017,27 +1023,27 @@
 
           <!-- Bloc 1 : Capteur -->
           <rect x="15" y="90" width="170" height="92" rx="12" fill="#F0F0E4" stroke="#156082" stroke-width="1.8"/>
-          <text x="100" y="120" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">1. Nœud Capteur</text>
+          <text x="100" y="120" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">1. Nœud capteur</text>
           <text x="100" y="142" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Cuve, abreuvoir, sol</text>
           <text x="100" y="160" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">ou détection chemin</text>
 
           <!-- Bloc 2 : Relais Solaire sur crête -->
           <rect x="335" y="18" width="160" height="78" rx="12" fill="#F0F0E4" stroke="#F76019" stroke-width="1.8"/>
-          <text x="415" y="47" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" text-anchor="middle">2. Relais Solaire</text>
-          <text x="415" y="67" fill="#D94E0F" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle">100% autonome IP66</text>
+          <text x="415" y="47" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" text-anchor="middle">2. Relais solaire</text>
+          <text x="415" y="67" fill="#D94E0F" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle">100 % autonome IP66</text>
           <text x="415" y="83" fill="#525F67" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">(si obstacle topographique)</text>
 
           <!-- Bloc 3 : Base Centrale -->
           <rect x="630" y="90" width="140" height="92" rx="12" fill="#F0F0E4" stroke="#868B6A" stroke-width="1.8"/>
-          <text x="700" y="120" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">3. Base Bureau</text>
+          <text x="700" y="120" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">3. Base bureau</text>
           <text x="700" y="142" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Réception radio</text>
           <text x="700" y="160" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Locale ou Wi-Fi</text>
 
           <!-- Bloc 4 : Supervision -->
           <rect x="820" y="90" width="150" height="92" rx="12" fill="#3C4951" stroke="#3C4951" stroke-width="1.8"/>
-          <text x="895" y="120" fill="#FAF9F3" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">4. Carte &amp; Alertes</text>
+          <text x="895" y="120" fill="#FAF9F3" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">4. Carte &amp; alertes</text>
           <text x="895" y="142" fill="#D8CFA8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">PC / Smartphone</text>
-          <text x="895" y="160" fill="#F76019" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle">SQLite local / Cloud</text>
+          <text x="895" y="160" fill="#F76019" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle">Local ou à distance</text>
         </svg>
       </div>
 
@@ -1047,8 +1053,8 @@
           <p>Protocole optimisé : mode silencieux (non-flooding) avec bascule de secours automatique si un relais est masqué.</p>
         </div>
         <div class="pillar">
-          <h4>Souveraineté totale</h4>
-          <p>Stockage local (SQLite / PostGIS) ou espace privé cloisonné. Vos données vous appartiennent et restent exploitables hors-ligne.</p>
+          <h4>Vos données : en local ou à distance</h4>
+          <p>2 options au choix : tout reste 100 % en local sur votre ordinateur, ou vous l'hébergez dans notre base sécurisée pour surveiller vos sites hors du bureau.</p>
         </div>
         <div class="pillar">
           <h4>Autonomie 4 saisons</h4>
@@ -1062,14 +1068,14 @@
     </div>
   </section>
 
-  <!-- ==================== PREUVE TERRAIN : MATÉRIEL & POC ==================== -->
+  <!-- ==================== PREUVE TERRAIN : MATÉRIEL & DASHBOARD ==================== -->
   <section id="materiel" class="section-alt">
     <div class="container">
       <div class="section-header">
         <span class="section-kicker">Du concret, déjà fonctionnel</span>
-        <h2>Matériel autonome &amp; chaîne radio validée sur prototype</h2>
+        <h2>Matériel autonome et poste de pilotage web</h2>
         <p class="section-sub">
-          Nos nœuds ne sont pas des concepts théoriques : l'électronique, l'étanchéité, l'autonomie solaire et la remontée cartographique jusqu'au poste de pilotage sont déjà fonctionnelles.
+          Nos nœuds ne sont pas des concepts théoriques : les boîtiers solaires sont assemblés et la remontée cartographique jusqu'à l'interface de suivi est déjà opérationnelle.
         </p>
       </div>
 
@@ -1086,7 +1092,7 @@
             </figure>
           </div>
           <div class="proof-body">
-            <h3>Boîtier Solaire Étanche Prêt à l'Emploi</h3>
+            <h3>Boîtier solaire étanche prêt à l'emploi</h3>
             <p>Assemblé et configuré avant livraison, avec panneau solaire haute durabilité, accu Li-Ion 18650, boîtier étanche et contrôle radio individuel.</p>
             <div class="tech-tags">
               <span class="tag">IP66 / IP67</span>
@@ -1098,24 +1104,46 @@
         </div>
 
         <div class="proof-card">
-          <div class="proof-media no-pad">
-            <img src="assets/poc-cuve-lora.jpg" alt="Prototype matériel Kornati LoRa avec capteur flotteur de cuve affichant CUVE OK et qualité signal RSSI/SNR" />
+          <div class="proof-media dashboard-shot">
+            <img src="assets/dashboard-preview.jpg" alt="Capture d'écran du poste de pilotage Kornati montrant la carte du réseau LoRa, les capteurs, les relais et l'historique batterie/RSSI" />
           </div>
           <div class="proof-body">
-            <h3>Prototype Radio &amp; Poste de Pilotage Web</h3>
-            <p>Capteur de niveau de cuve couplé à l'émetteur LoRa avec télémétrie en direct (niveau, tension batterie, RSSI / SNR) remontée sur la carte de supervision.</p>
+            <h3>Interface cartographique et poste de pilotage</h3>
+            <p>Suivez en un coup d'œil vos niveaux d'eau, l'état des relais solaires, la tension des batteries et la qualité radio (RSSI/SNR) sur carte et graphique.</p>
             <a href="./telemetry/" target="_blank" rel="noopener noreferrer" class="proof-link">
               Accéder au poste de pilotage client →
             </a>
             <div class="tech-tags">
-              <span class="tag">PoC RF validé</span>
-              <span class="tag">Carte Leaflet</span>
-              <span class="tag">Alertes seuils</span>
+              <span class="tag">Carte interactive</span>
+              <span class="tag">Historique batterie &amp; RSSI</span>
+              <span class="tag">Alertes hors ligne</span>
               <span class="tag">Accès sécurisé RLS</span>
             </div>
           </div>
         </div>
       </div>
+
+      <!--
+      =========================================================================
+      EMPLACEMENT POUR UNE FUTURE PHOTO TERRAIN (station de base ou capteur posé)
+      1. Dépose ta nouvelle photo dans le dossier assets/ (ex. assets/capteur-terrain.jpg)
+      2. Décommente le bloc ci-dessous et passe .proof-grid à 3 colonnes si besoin
+         (ou remplace une des cartes existantes).
+      =========================================================================
+      <div class="proof-card" style="margin-top: 24px;">
+        <div class="proof-media">
+          <img src="assets/capteur-terrain.jpg" alt="Capteur solaire Kornati installé sur site" />
+        </div>
+        <div class="proof-body">
+          <h3>Installation terrain et station de base</h3>
+          <p>Décris ici ta photo (ex. capteur posé sur cuve ou station de base au bureau).</p>
+          <div class="tech-tags">
+            <span class="tag">Pose en 15 min</span>
+            <span class="tag">Solaire autonome</span>
+          </div>
+        </div>
+      </div>
+      -->
     </div>
   </section>
 
@@ -1136,17 +1164,17 @@
             <tr>
               <th>Critère terrain</th>
               <th>Capteur 4G / LoRaWAN SaaS</th>
-              <th class="col-kornati">Kornati (LoRa Maillé Autonome)</th>
+              <th class="col-kornati">Kornati (LoRa maillé autonome)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Modèle financier</strong></td>
-              <td>Matériel + abonnements SIM / Cloud chaque année</td>
-              <td class="col-kornati">Achat sec du matériel — 0 € d'abonnement télécom</td>
+              <td>Matériel + abonnements SIM / cloud chaque année</td>
+              <td class="col-kornati">Achat sec du matériel, 0 € d'abonnement télécom</td>
             </tr>
             <tr>
-              <td><strong>Fonds de vallon &amp; zone blanche</strong></td>
+              <td><strong>Fonds de vallon et zone blanche</strong></td>
               <td>Coupure signal ou seconde passerelle coûteuse</td>
               <td class="col-kornati">Relais solaire léger multi-sauts sur crête ou arbre</td>
             </tr>
@@ -1156,9 +1184,9 @@
               <td class="col-kornati">Uniquement le prix du nouveau nœud</td>
             </tr>
             <tr>
-              <td><strong>Pérennité &amp; souveraineté</strong></td>
-              <td>Dépendant d'un opérateur (fin 2G/3G) et d'un Cloud</td>
-              <td class="col-kornati">Bande libre 868 MHz + collecte locale souveraine</td>
+              <td><strong>Pérennité et hébergement</strong></td>
+              <td>Dépendant d'un opérateur (fin 2G/3G) et d'un cloud tiers</td>
+              <td class="col-kornati">Bande libre 868 MHz + choix libre (100 % en local sur PC ou accès distant sécurisé)</td>
             </tr>
           </tbody>
         </table>
@@ -1167,7 +1195,7 @@
       <div class="pricing-strip">
         <div class="price-card">
           <div class="price-label">Étape 1 • Gratuit</div>
-          <h3>Diagnostic radio &amp; terrain</h3>
+          <h3>Diagnostic radio et terrain</h3>
           <p>Analyse topographique de votre parcelle ou site (relief, distances, obstacles) pour dimensionner le nombre exact de capteurs et relais nécessaires.</p>
         </div>
         <div class="price-card featured">
@@ -1202,14 +1230,14 @@
         </p>
 
         <ul class="info-list">
-          <li><span>📍</span><span><strong>Basé à Rennes (35)</strong> — Interventions directes en Bretagne (Ille-et-Vilaine, Morbihan, Côtes-d'Armor) et études à distance France / International.</span></li>
+          <li><span>📍</span><span><strong>Basé à Rennes (35) :</strong> interventions directes en Bretagne (Ille-et-Vilaine, Morbihan, Côtes-d'Armor) et études à distance en France ou à l'international.</span></li>
           <li><span>⚡</span><span><strong>Réponse sous 24 à 48h ouvrées</strong> directement par le concepteur technique du système.</span></li>
-          <li><span>🔒</span><span><strong>Aucun démarchage abusif</strong> : vos coordonnées servent uniquement à répondre à votre demande.</span></li>
+          <li><span>🔒</span><span><strong>Aucun démarchage abusif :</strong> vos coordonnées servent uniquement à répondre à votre demande.</span></li>
         </ul>
 
         <div class="founder-card">
-          <strong>Christopher Crovetto — Fondateur, Kornati</strong>
-          Géomaticien (Master Télédétection) &amp; concepteur de réseaux radio autonomes.<br />
+          <strong>Christopher Crovetto, fondateur de Kornati</strong>
+          Géomaticien (Master Télédétection) et concepteur de réseaux radio autonomes.<br />
           Activité accompagnée au sein de la CAE Astrolabe (Rennes).
         </div>
       </div>
@@ -1223,11 +1251,11 @@
 
         <div class="form-row">
           <div class="field">
-            <label for="nom">Nom &amp; Prénom *</label>
+            <label for="nom">Nom et prénom *</label>
             <input type="text" id="nom" name="nom" required placeholder="Jean Dupont" />
           </div>
           <div class="field">
-            <label for="organisation">Exploitation / Mairie / Entreprise</label>
+            <label for="organisation">Exploitation / mairie / entreprise</label>
             <input type="text" id="organisation" name="organisation" placeholder="GAEC des Vallées / Commune de..." />
           </div>
         </div>
@@ -1248,15 +1276,15 @@
             <label for="segment">Votre besoin principal *</label>
             <select id="segment" name="segment" required>
               <option value="" disabled selected>Sélectionnez un domaine...</option>
-              <option value="agriculture">Agriculture / Élevage (cuves, abreuvoirs, sol)</option>
+              <option value="agriculture">Agriculture / élevage (cuves, abreuvoirs, sol)</option>
               <option value="collectivite">Collectivité (réserves DECI, cours d'eau)</option>
-              <option value="securite">Sécurité / Intrusion sites isolés (+ caméras solaires)</option>
-              <option value="sig_tactique">SIG Tactique déconnecté / Cartographie hors-ligne</option>
+              <option value="securite">Sécurité / intrusion sites isolés (+ caméras solaires)</option>
+              <option value="sig_tactique">SIG tactique déconnecté / cartographie hors-ligne</option>
               <option value="autre">Autre besoin de télémétrie off-grid</option>
             </select>
           </div>
           <div class="field">
-            <label for="localisation">Commune / Département / Pays *</label>
+            <label for="localisation">Commune / département / pays *</label>
             <input type="text" id="localisation" name="localisation" required placeholder="Ex : Redon (35), Morbihan..." />
           </div>
         </div>
@@ -1282,27 +1310,27 @@
   <!-- ==================== FOOTER ==================== -->
   <footer>
     <div class="container footer-inner">
-      <div>© <span id="year"></span> <strong>Kornati</strong> — Télémétrie Solaire Off-Grid &amp; Cartographie Souveraine • Rennes, Bretagne</div>
+      <div>© <span id="year"></span> <strong>Kornati</strong> - Télémétrie solaire off-grid et cartographie souveraine (Rennes, Bretagne)</div>
       <div class="footer-links">
         <a href="./telemetry/" target="_blank" rel="noopener noreferrer">Accès poste de pilotage</a>
-        <a id="open-legal">Mentions légales &amp; Confidentialité</a>
+        <a id="open-legal">Mentions légales et confidentialité</a>
       </div>
     </div>
   </footer>
 
   <!-- Modal Mentions Légales (à compléter avec les infos CAPE Astrolabe dès signature) -->
   <dialog id="legal-dialog">
-    <h3>Mentions légales &amp; Données personnelles</h3>
-    <p><strong>Éditeur :</strong> Projet Kornati — porté par Christopher Crovetto (Rennes, France), dans le cadre d'un contrat d'appui au projet d'entreprise (CAPE) au sein de la Coopérative d'Activités et d'Emploi Astrolabe (à compléter avec SIRET / adresse officielle dès signature).</p>
-    <p><strong>Hébergement :</strong> Pages statiques hébergées via GitHub Pages ; base de données sécurisée hébergée sur Supabase.</p>
-    <p><strong>Données personnelles (RGPD) :</strong> Les données saisies dans le formulaire de contact sont utilisées exclusivement pour traiter votre demande d'information ou de devis et ne sont jamais revendues. Ce site n'utilise aucun cookie traceur publicitaire. Pour exercer vos droits d'accès ou de suppression, écrivez à l'adresse de contact de Kornati.</p>
+    <h3>Mentions légales et données personnelles</h3>
+    <p><strong>Éditeur :</strong> projet Kornati, porté par Christopher Crovetto (Rennes, France), dans le cadre d'un contrat d'appui au projet d'entreprise (CAPE) au sein de la Coopérative d'Activités et d'Emploi Astrolabe (à compléter avec SIRET / adresse officielle dès signature).</p>
+    <p><strong>Hébergement :</strong> pages statiques hébergées via GitHub Pages ; base de données sécurisée hébergée sur Supabase.</p>
+    <p><strong>Données personnelles (RGPD) :</strong> les données saisies dans le formulaire de contact sont utilisées exclusivement pour traiter votre demande d'information ou de devis et ne sont jamais revendues. Ce site n'utilise aucun cookie traceur publicitaire. Pour exercer vos droits d'accès ou de suppression, écrivez à l'adresse de contact de Kornati.</p>
     <button class="btn btn-outline btn-sm" id="close-legal" style="margin-top: 12px;">Fermer</button>
   </dialog>
 
   <!-- ==================== SCRIPTS (SUPABASE + TRACKING RGPD) ==================== -->
   <script>
     // =========================================================================
-    // CONFIGURATION SUPABASE — Branchée sur le projet Kornati existant
+    // CONFIGURATION SUPABASE : branchée sur le projet Kornati existant
     // (Remplace ces 2 valeurs si tu crées un projet Supabase séparé)
     // =========================================================================
     const SUPABASE_URL = 'https://ujiqjqrbzmfssbmtljkd.supabase.co';
