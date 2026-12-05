@@ -163,6 +163,83 @@
       flex-shrink: 0;
     }
 
+    /* Sélecteur de langue (FR / EN / ES / PT) */
+    .lang-switcher {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover, .lang-btn[aria-expanded="true"] {
+      border-color: var(--primary-bright);
+      background: #FFFFFF;
+    }
+    .lang-caret {
+      font-size: 0.7rem;
+      opacity: 0.75;
+    }
+    .lang-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
+      min-width: 148px;
+      box-shadow: 0 14px 30px rgba(42, 52, 58, 0.16);
+      display: none;
+      z-index: 250;
+    }
+    .lang-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 7px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+    }
+    .lang-option:hover {
+      background: rgba(60, 73, 81, 0.08);
+    }
+    .lang-option.active {
+      background: rgba(247, 96, 25, 0.12);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .lang-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      opacity: 0.8;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -1102,11 +1179,15 @@
     }
 
     @media (max-width: 600px) {
+      .nav-inner { padding: 0 14px; gap: 8px; }
+      nav { gap: 8px; }
+      .nav-ctas { gap: 6px; }
       .hero { padding: 44px 0 44px; }
       .hero-specs, .pillars-grid, .form-row { grid-template-columns: 1fr; }
       form { padding: 22px; }
-      .brand img { height: 28px; }
-      .btn-sm { padding: 8px 12px; font-size: 0.8rem; }
+      .brand img { height: 26px; }
+      .lang-btn { padding: 7px 8px; font-size: 0.76rem; }
+      .btn-sm { padding: 7px 10px; font-size: 0.76rem; }
     }
   </style>
 </head>
@@ -1115,7 +1196,7 @@
   <!-- ==================== HEADER ==================== -->
   <header>
     <div class="container nav-inner">
-      <a href="#" class="brand" aria-label="Accueil Kornati">
+      <a href="#" class="brand" aria-label="Accueil Kornati" data-i18n-aria="brand_aria">
         <img src="assets/logo-kornati.png" alt="Kornati"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
         <span class="brand-fallback">
@@ -1125,17 +1206,30 @@
       </a>
 
       <nav>
-        <a href="#usages" class="nav-link">Applications</a>
-        <a href="#architecture" class="nav-link">Architecture</a>
-        <a href="#materiel" class="nav-link">Matériel</a>
-        <a href="#modele" class="nav-link">Modèle</a>
+        <a href="#usages" class="nav-link" data-i18n="nav_apps">Applications</a>
+        <a href="#architecture" class="nav-link" data-i18n="nav_arch">Architecture</a>
+        <a href="#materiel" class="nav-link" data-i18n="nav_hw">Matériel</a>
+        <a href="#modele" class="nav-link" data-i18n="nav_model">Modèle</a>
 
         <div class="nav-ctas">
-          <a href="#contact" class="btn btn-primary btn-sm nav-demo-desktop">Demander une démo</a>
+          <a href="#contact" class="btn btn-primary btn-sm nav-demo-desktop" data-i18n="nav_demo">Demander une démo</a>
           <a href="./telemetry/" target="_blank" rel="noopener noreferrer" class="btn btn-dashboard btn-sm">
             <span class="live-dot" aria-hidden="true"></span>
-            Accès poste de pilotage
+            <span data-i18n="nav_dash">Accès poste de pilotage</span>
           </a>
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Choisir la langue" data-i18n-aria="lang_aria">
+              <span aria-hidden="true">🌐</span>
+              <span id="lang-current">FR</span>
+              <span class="lang-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Langues disponibles">
+              <button type="button" class="lang-option active" data-lang="fr" role="option" aria-selected="true"><span>Français</span><span class="lang-code">FR</span></button>
+              <button type="button" class="lang-option" data-lang="en" role="option" aria-selected="false"><span>English</span><span class="lang-code">EN</span></button>
+              <button type="button" class="lang-option" data-lang="es" role="option" aria-selected="false"><span>Español</span><span class="lang-code">ES</span></button>
+              <button type="button" class="lang-option" data-lang="pt" role="option" aria-selected="false"><span>Português</span><span class="lang-code">PT</span></button>
+            </div>
+          </div>
         </div>
       </nav>
     </div>
@@ -1147,42 +1241,42 @@
       <div>
         <div class="badge">
           <span class="badge-dot"></span>
-          Télémétrie radio LoRa solaire • 100 % autonome
+          <span data-i18n="hero_badge">Télémétrie radio LoRa solaire • 100 % autonome</span>
         </div>
-        <h1>Rendre visible et pilotable <span>l’isolé</span>, sans 4G ni abonnement imposé.</h1>
-        <p class="hero-lead">
+        <h1 data-i18n-html="hero_h1">Rendre visible et pilotable <span>l’isolé</span>, sans 4G ni abonnement imposé.</h1>
+        <p class="hero-lead" data-i18n="hero_lead">
           Kornati déploie des capteurs radio LoRa longue portée (868 MHz) 100 % autonomes à l'énergie solaire pour surveiller vos cuves, abreuvoirs, parcelles et accès isolés, même en fond de vallon boisé, dans un bâtiment métallique ou en zone blanche totale, sans réseau mobile ni passerelle Internet imposée.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Étudier mon terrain gratuitement</a>
-          <a href="#architecture" class="btn btn-outline">Voir l'architecture mesh</a>
+          <a href="#contact" class="btn btn-primary" data-i18n="hero_cta1">Étudier mon terrain gratuitement</a>
+          <a href="#architecture" class="btn btn-outline" data-i18n="hero_cta2">Voir l'architecture mesh</a>
         </div>
 
         <div class="hero-specs">
           <div class="spec-item">
-            <strong class="mono">0 € / mois</strong>
-            <span>En local à vie (accès distant en option, 6 mois offerts)</span>
+            <strong class="mono" data-i18n="spec1_title">0 € / mois</strong>
+            <span data-i18n="spec1_sub">En local à vie (accès distant en option, 6 mois offerts)</span>
           </div>
           <div class="spec-item">
-            <strong class="mono">Multi-sauts</strong>
-            <span>Relais solaires pour franchir le relief</span>
+            <strong class="mono" data-i18n="spec2_title">Multi-sauts</strong>
+            <span data-i18n="spec2_sub">Relais solaires pour franchir le relief</span>
           </div>
           <div class="spec-item">
-            <strong class="mono">CE / RED • AES-256</strong>
-            <span>Boîtiers étanches IP66 &amp; flux chiffrés</span>
+            <strong class="mono" data-i18n="spec3_title">CE / RED • AES-256</strong>
+            <span data-i18n="spec3_sub">Boîtiers étanches IP66 &amp; flux chiffrés</span>
           </div>
         </div>
       </div>
 
       <!-- Visuel Terrain Kornati (extrait du dossier présentation) -->
       <div class="hero-visual">
-        <div class="media-frame zoomable" data-zoom-src="assets/mesh-territoire.png" data-zoom-title="Architecture terrain : capteurs, rebonds multi-sauts et poste de pilotage" role="button" tabindex="0" aria-label="Agrandir le schéma territorial Kornati">
-          <img src="assets/mesh-territoire.png" alt="Schéma territorial Kornati : capteurs en réseau maillé multi-sauts jusqu'au bureau" />
-          <span class="zoom-hint">🔍 Cliquer pour agrandir</span>
+        <div class="media-frame zoomable" data-zoom-src="assets/mesh-territoire.png" data-zoom-title="Architecture terrain : capteurs, rebonds multi-sauts et poste de pilotage" data-i18n-zoom="hero_zoom_title" role="button" tabindex="0" aria-label="Agrandir le schéma territorial Kornati" data-i18n-aria="hero_zoom_aria">
+          <img src="assets/mesh-territoire.png" alt="Schéma territorial Kornati : capteurs en réseau maillé multi-sauts jusqu'au bureau" data-i18n-alt="hero_img_alt" />
+          <span class="zoom-hint" data-i18n="zoom_hint">🔍 Cliquer pour agrandir</span>
         </div>
         <div class="visual-caption">
-          <span>Capteurs isolés → rebonds solaires multi-sauts → poste de pilotage</span>
-          <span class="status-pill mono">● LoRa 868 MHz</span>
+          <span data-i18n="hero_caption">Capteurs isolés → rebonds solaires multi-sauts → poste de pilotage</span>
+          <span class="status-pill mono" data-i18n="hero_pill">● LoRa 868 MHz</span>
         </div>
       </div>
     </div>
@@ -1190,21 +1284,21 @@
     <div class="container">
       <div class="constat-box">
         <div class="constat-head">
-          <strong>Le constat sur le terrain</strong>
-          <span>En zone blanche, en fond de vallon ou dans un bâtiment métallique, les solutions connectées classiques montrent vite leurs limites :</span>
+          <strong data-i18n="constat_title">Le constat sur le terrain</strong>
+          <span data-i18n="constat_sub">En zone blanche, en fond de vallon ou dans un bâtiment métallique, les solutions connectées classiques montrent vite leurs limites :</span>
         </div>
         <div class="constat-grid">
           <div class="constat-item">
-            <h3>Abonnements sans fin</h3>
-            <p>Cartes SIM, licences cloud annuelles et facturation par capteur alourdissent vos charges fixes année après année.</p>
+            <h3 data-i18n="constat1_h">Abonnements sans fin</h3>
+            <p data-i18n="constat1_p">Cartes SIM, licences cloud annuelles et facturation par capteur alourdissent vos charges fixes année après année.</p>
           </div>
           <div class="constat-item">
-            <h3>Dépendance aux opérateurs</h3>
-            <p>Zones non couvertes, extinction programmée des réseaux 2G/3G et perte d'accès aux données en cas de coupure Internet.</p>
+            <h3 data-i18n="constat2_h">Dépendance aux opérateurs</h3>
+            <p data-i18n="constat2_p">Zones non couvertes, extinction programmée des réseaux 2G/3G et perte d'accès aux données en cas de coupure Internet.</p>
           </div>
           <div class="constat-item">
-            <h3>Applications dispersées</h3>
-            <p>Une plateforme pour l'eau, une autre pour la météo, une troisième pour les alarmes : Kornati réunit tout sur une carte unique.</p>
+            <h3 data-i18n="constat3_h">Applications dispersées</h3>
+            <p data-i18n="constat3_p">Une plateforme pour l'eau, une autre pour la météo, une troisième pour les alarmes : Kornati réunit tout sur une carte unique.</p>
           </div>
         </div>
       </div>
@@ -1215,9 +1309,9 @@
   <section id="usages" class="section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Une plateforme modulaire, plusieurs métiers</span>
-        <h2>Un même boîtier solaire prêt à poser, adapté à chaque capteur terrain</h2>
-        <p class="section-sub">
+        <span class="section-kicker" data-i18n="usages_kicker">Une plateforme modulaire, plusieurs métiers</span>
+        <h2 data-i18n="usages_h2">Un même boîtier solaire prêt à poser, adapté à chaque capteur terrain</h2>
+        <p class="section-sub" data-i18n="usages_sub">
           Notre architecture agnostique accepte la quasi-totalité des capteurs industriels et rassemble toutes vos remontées (niveaux, alertes, état des batteries) sur une carte unique et lisible.
         </p>
       </div>
@@ -1226,49 +1320,49 @@
         <!-- Carte 1 : Agriculture -->
         <article class="card">
           <div class="card-icon">💧</div>
-          <h3>Agriculture &amp; élevage</h3>
-          <p>Supprimez les tournées quotidiennes de vérification et prévenez les ruptures d'eau au pâturage sur vos parcelles éloignées ou en fonds de vallon.</p>
+          <h3 data-i18n="card1_h">Agriculture &amp; élevage</h3>
+          <p data-i18n="card1_p">Supprimez les tournées quotidiennes de vérification et prévenez les ruptures d'eau au pâturage sur vos parcelles éloignées ou en fonds de vallon.</p>
           <ul>
-            <li>Niveau d'eau (abreuvoirs en pâture, citernes, cuves GNR/engrais)</li>
-            <li>Humidité du sol multi-horizons et microclimat</li>
-            <li>État de charge des batteries et qualité radio</li>
-            <li>Notifications instantanées en cas de baisse anormale</li>
+            <li data-i18n="card1_li1">Niveau d'eau (abreuvoirs en pâture, citernes, cuves GNR/engrais)</li>
+            <li data-i18n="card1_li2">Humidité du sol multi-horizons et microclimat</li>
+            <li data-i18n="card1_li3">État de charge des batteries et qualité radio</li>
+            <li data-i18n="card1_li4">Notifications instantanées en cas de baisse anormale</li>
           </ul>
         </article>
 
         <!-- Carte 2 : Collectivités -->
         <article class="card">
           <div class="card-icon">🚒</div>
-          <h3>Collectivités &amp; syndicats</h3>
-          <p>Suivi centralisé des réserves communales sans génie civil ni raccordement électrique ou 4G, pensé pour les communes rurales et syndicats de bassin.</p>
+          <h3 data-i18n="card2_h">Collectivités &amp; syndicats</h3>
+          <p data-i18n="card2_p">Suivi centralisé des réserves communales sans génie civil ni raccordement électrique ou 4G, pensé pour les communes rurales et syndicats de bassin.</p>
           <ul>
-            <li>Suivi continu des réserves incendie (bâches DECI)</li>
-            <li>Suivi indicatif de niveau de cours d'eau et ouvrages</li>
-            <li>Carte partagée pour vos services avec accès cloisonnés</li>
-            <li>Pas d'appel d'offres lourd ni d'abonnement cloud imposé</li>
+            <li data-i18n="card2_li1">Suivi continu des réserves incendie (bâches DECI)</li>
+            <li data-i18n="card2_li2">Suivi indicatif de niveau de cours d'eau et ouvrages</li>
+            <li data-i18n="card2_li3">Carte partagée pour vos services avec accès cloisonnés</li>
+            <li data-i18n="card2_li4">Pas d'appel d'offres lourd ni d'abonnement cloud imposé</li>
           </ul>
         </article>
 
         <!-- Carte 3 : Sécurité -->
         <article class="card">
           <div class="card-icon">🛡️</div>
-          <h3>Sécurité &amp; sites isolés</h3>
-          <p>Recevez une alerte discrète dès qu'un véhicule entre sur une voie isolée, un hangar ou un chantier, avant même l'arrivée aux bâtiments.</p>
+          <h3 data-i18n="card3_h">Sécurité &amp; sites isolés</h3>
+          <p data-i18n="card3_p">Recevez une alerte discrète dès qu'un véhicule entre sur une voie isolée, un hangar ou un chantier, avant même l'arrivée aux bâtiments.</p>
           <ul>
-            <li>Détection magnétique enterrée de véhicules sur chemin d'accès</li>
-            <li>Détection périmétrique discrète hors couverture Wi-Fi/4G</li>
-            <li>Couplage possible avec caméras solaires autonomes</li>
-            <li>Fonctionne 24h/24 sans infrastructure télécom</li>
+            <li data-i18n="card3_li1">Détection magnétique enterrée de véhicules sur chemin d'accès</li>
+            <li data-i18n="card3_li2">Détection périmétrique discrète hors couverture Wi-Fi/4G</li>
+            <li data-i18n="card3_li3">Couplage possible avec caméras solaires autonomes</li>
+            <li data-i18n="card3_li4">Fonctionne 24h/24 sans infrastructure télécom</li>
           </ul>
         </article>
       </div>
 
       <div class="sig-banner">
         <div>
-          <strong>En développement avancé : SIG tactique bidirectionnel hors-ligne</strong>
-          <p>Édition cartographique directe sur le terrain (QField / QGIS / PostGIS) synchronisée par ondes radio LoRa entre équipes et poste de commandement, sans aucune connexion Internet : pour la forêt, les grands domaines et la résilience territoriale.</p>
+          <strong data-i18n="sig_h">En développement avancé : SIG tactique bidirectionnel hors-ligne</strong>
+          <p data-i18n="sig_p">Édition cartographique directe sur le terrain (QField / QGIS / PostGIS) synchronisée par ondes radio LoRa entre équipes et poste de commandement, sans aucune connexion Internet : pour la forêt, les grands domaines et la résilience territoriale.</p>
         </div>
-        <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSegment('sig_tactique')">En savoir plus</a>
+        <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSegment('sig_tactique')" data-i18n="sig_btn">En savoir plus</a>
       </div>
     </div>
   </section>
@@ -1277,70 +1371,70 @@
   <section id="architecture">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Pourquoi le LoRa maillé change la donne</span>
-        <h2>Là où la 4G et le LoRaWAN décrochent, le signal saute l'obstacle</h2>
-        <p class="section-sub">
+        <span class="section-kicker" data-i18n="arch_kicker">Pourquoi le LoRa maillé change la donne</span>
+        <h2 data-i18n="arch_h2">Là où la 4G et le LoRaWAN décrochent, le signal saute l'obstacle</h2>
+        <p class="section-sub" data-i18n="arch_sub">
           Les points d'eau et accès isolés se trouvent presque toujours dans les points bas (talwegs, bois, bâtiments métalliques). Nos relais solaires contournent le relief automatiquement.
         </p>
       </div>
 
       <!-- Schéma vectoriel natif aux couleurs Kornati -->
       <div class="arch-box">
-        <svg class="arch-svg" viewBox="0 0 985 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma réseau radio LoRa maillé Kornati">
+        <svg class="arch-svg" viewBox="0 0 985 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma réseau radio LoRa maillé Kornati" data-i18n-aria="arch_svg_aria">
           <!-- Relief / Colline -->
           <path d="M210 205 Q415 55 605 205" fill="rgba(134, 139, 106, 0.14)" stroke="#868B6A" stroke-width="2" stroke-dasharray="6 6"/>
-          <text x="415" y="192" fill="#525F67" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Colline / bois / zone blanche</text>
+          <text x="415" y="192" fill="#525F67" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" data-i18n="svg_hill">Colline / bois / zone blanche</text>
 
           <!-- Liens radio -->
           <path d="M185 130 Q250 55 335 55" stroke="#F76019" stroke-width="2.5" stroke-dasharray="6 5"/>
           <path d="M495 55 Q565 55 630 130" stroke="#F76019" stroke-width="2.5" stroke-dasharray="6 5"/>
           <path d="M770 136 L820 136" stroke="#156082" stroke-width="2.5"/>
 
-          <text x="235" y="38" fill="#D94E0F" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle">LoRa 868 MHz (AES-256)</text>
-          <text x="580" y="38" fill="#D94E0F" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle">Routage multi-sauts</text>
+          <text x="235" y="38" fill="#D94E0F" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle" data-i18n="svg_lora">LoRa 868 MHz (AES-256)</text>
+          <text x="580" y="38" fill="#D94E0F" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle" data-i18n="svg_hops">Routage multi-sauts</text>
 
           <!-- Bloc 1 : Capteur -->
           <rect x="15" y="90" width="170" height="92" rx="12" fill="#F0F0E4" stroke="#156082" stroke-width="1.8"/>
-          <text x="100" y="120" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">1. Nœud capteur</text>
-          <text x="100" y="142" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Cuve, abreuvoir, sol</text>
-          <text x="100" y="160" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">ou détection chemin</text>
+          <text x="100" y="120" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle" data-i18n="svg_b1_t">1. Nœud capteur</text>
+          <text x="100" y="142" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" data-i18n="svg_b1_l1">Cuve, abreuvoir, sol</text>
+          <text x="100" y="160" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" data-i18n="svg_b1_l2">ou détection chemin</text>
 
           <!-- Bloc 2 : Relais Solaire sur crête -->
           <rect x="335" y="18" width="160" height="78" rx="12" fill="#F0F0E4" stroke="#F76019" stroke-width="1.8"/>
-          <text x="415" y="47" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" text-anchor="middle">2. Relais solaire</text>
-          <text x="415" y="67" fill="#D94E0F" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle">100 % autonome IP66</text>
-          <text x="415" y="83" fill="#525F67" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">(si obstacle topographique)</text>
+          <text x="415" y="47" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" text-anchor="middle" data-i18n="svg_b2_t">2. Relais solaire</text>
+          <text x="415" y="67" fill="#D94E0F" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle" data-i18n="svg_b2_l1">100 % autonome IP66</text>
+          <text x="415" y="83" fill="#525F67" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" data-i18n="svg_b2_l2">(si obstacle topographique)</text>
 
           <!-- Bloc 3 : Base Centrale -->
           <rect x="630" y="90" width="140" height="92" rx="12" fill="#F0F0E4" stroke="#868B6A" stroke-width="1.8"/>
-          <text x="700" y="120" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">3. Base bureau</text>
-          <text x="700" y="142" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Réception radio</text>
-          <text x="700" y="160" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Locale ou Wi-Fi</text>
+          <text x="700" y="120" fill="#2A343A" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle" data-i18n="svg_b3_t">3. Base bureau</text>
+          <text x="700" y="142" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" data-i18n="svg_b3_l1">Réception radio</text>
+          <text x="700" y="160" fill="#525F67" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" data-i18n="svg_b3_l2">Locale ou Wi-Fi</text>
 
           <!-- Bloc 4 : Supervision -->
           <rect x="820" y="90" width="150" height="92" rx="12" fill="#3C4951" stroke="#3C4951" stroke-width="1.8"/>
-          <text x="895" y="120" fill="#FAF9F3" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle">4. Carte &amp; alertes</text>
-          <text x="895" y="142" fill="#D8CFA8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">PC / Smartphone</text>
-          <text x="895" y="160" fill="#F76019" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle">Local ou à distance</text>
+          <text x="895" y="120" fill="#FAF9F3" font-family="Inter, sans-serif" font-weight="700" font-size="14" text-anchor="middle" data-i18n="svg_b4_t">4. Carte &amp; alertes</text>
+          <text x="895" y="142" fill="#D8CFA8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" data-i18n="svg_b4_l1">PC / Smartphone</text>
+          <text x="895" y="160" fill="#F76019" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" text-anchor="middle" data-i18n="svg_b4_l2">Local ou à distance</text>
         </svg>
       </div>
 
       <div class="pillars-grid">
         <div class="pillar">
-          <h4>Routage maillé auto-cicatrisant</h4>
-          <p>Si une colline, un talus ou un bois masque la liaison directe, un relais solaire intermédiaire achemine le signal, avec bascule de secours automatique.</p>
+          <h4 data-i18n="pil1_h">Routage maillé auto-cicatrisant</h4>
+          <p data-i18n="pil1_p">Si une colline, un talus ou un bois masque la liaison directe, un relais solaire intermédiaire achemine le signal, avec bascule de secours automatique.</p>
         </div>
         <div class="pillar">
-          <h4>Mode local (0 €) ou accès distant</h4>
-          <p>En local sur votre base SQLite : 0 € / mois à vie sans Internet. En option hors du bureau : accès web/smartphone sécurisé (6 mois offerts puis forfait par exploitation).</p>
+          <h4 data-i18n="pil2_h">Mode local (0 €) ou accès distant</h4>
+          <p data-i18n="pil2_p">En local sur votre base SQLite : 0 € / mois à vie sans Internet. En option hors du bureau : accès web/smartphone sécurisé (6 mois offerts puis forfait par exploitation).</p>
         </div>
         <div class="pillar">
-          <h4>Autonomie 4 saisons</h4>
-          <p>Électronique très basse consommation couplée à un panneau solaire haute efficacité et accu Li-Ion 18650, conçue pour tenir même au cœur de l'hiver breton.</p>
+          <h4 data-i18n="pil3_h">Autonomie 4 saisons</h4>
+          <p data-i18n="pil3_p">Électronique très basse consommation couplée à un panneau solaire haute efficacité et accu Li-Ion 18650, conçue pour tenir même au cœur de l'hiver breton.</p>
         </div>
         <div class="pillar">
-          <h4>Architecture modulaire</h4>
-          <p>Démarrez avec une base et 1 ou 2 capteurs, puis ajoutez de nouveaux points de mesure ou relais à tout moment sans surcoût par capteur ni nouvelle carte SIM.</p>
+          <h4 data-i18n="pil4_h">Architecture modulaire</h4>
+          <p data-i18n="pil4_p">Démarrez avec une base et 1 ou 2 capteurs, puis ajoutez de nouveaux points de mesure ou relais à tout moment sans surcoût par capteur ni nouvelle carte SIM.</p>
         </div>
       </div>
     </div>
@@ -1350,9 +1444,9 @@
   <section id="materiel" class="section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Du concret, déjà fonctionnel</span>
-        <h2>Matériel autonome et poste de pilotage web</h2>
-        <p class="section-sub">
+        <span class="section-kicker" data-i18n="mat_kicker">Du concret, déjà fonctionnel</span>
+        <h2 data-i18n="mat_h2">Matériel autonome et poste de pilotage web</h2>
+        <p class="section-sub" data-i18n="mat_sub">
           Nos nœuds ne sont pas des concepts théoriques : les boîtiers solaires sont assemblés et la remontée cartographique jusqu'à l'interface de suivi est déjà opérationnelle.
         </p>
       </div>
@@ -1360,43 +1454,43 @@
       <div class="proof-grid">
         <div class="proof-card">
           <div class="proof-media proof-media-duo">
-            <figure data-zoom-src="assets/capteur-solaire-face.jpg" data-zoom-title="Boîtier solaire étanche Kornati (vue 3/4 face)" role="button" tabindex="0" aria-label="Agrandir la photo vue 3/4 face du boîtier solaire">
-              <img src="assets/capteur-solaire-face.jpg" alt="Module radio solaire étanche Kornati vu de 3/4 face avec panneau solaire et antenne LoRa" />
-              <figcaption>Vue 3/4 face</figcaption>
+            <figure data-zoom-src="assets/capteur-solaire-face.jpg" data-zoom-title="Boîtier solaire étanche Kornati (vue 3/4 face)" data-i18n-zoom="hw_face_zoom" role="button" tabindex="0" aria-label="Agrandir la photo vue 3/4 face du boîtier solaire" data-i18n-aria="hw_face_aria">
+              <img src="assets/capteur-solaire-face.jpg" alt="Module radio solaire étanche Kornati vu de 3/4 face avec panneau solaire et antenne LoRa" data-i18n-alt="hw_face_alt" />
+              <figcaption data-i18n="hw_face_cap">Vue 3/4 face</figcaption>
             </figure>
-            <figure data-zoom-src="assets/capteur-solaire-profil.jpg" data-zoom-title="Boîtier solaire étanche Kornati (vue de profil)" role="button" tabindex="0" aria-label="Agrandir la photo vue de profil du boîtier solaire">
-              <img src="assets/capteur-solaire-profil.jpg" alt="Module radio solaire étanche Kornati vu de profil montrant le boîtier IP66 et l'antenne LoRa" />
-              <figcaption>Vue de profil</figcaption>
+            <figure data-zoom-src="assets/capteur-solaire-profil.jpg" data-zoom-title="Boîtier solaire étanche Kornati (vue de profil)" data-i18n-zoom="hw_prof_zoom" role="button" tabindex="0" aria-label="Agrandir la photo vue de profil du boîtier solaire" data-i18n-aria="hw_prof_aria">
+              <img src="assets/capteur-solaire-profil.jpg" alt="Module radio solaire étanche Kornati vu de profil montrant le boîtier IP66 et l'antenne LoRa" data-i18n-alt="hw_prof_alt" />
+              <figcaption data-i18n="hw_prof_cap">Vue de profil</figcaption>
             </figure>
           </div>
           <div class="proof-body">
-            <h3>Boîtier solaire étanche prêt à l'emploi</h3>
-            <p>Assemblé et configuré avant livraison, avec panneau solaire haute durabilité, accu Li-Ion 18650, boîtier étanche et contrôle radio individuel.</p>
+            <h3 data-i18n="hw_h">Boîtier solaire étanche prêt à l'emploi</h3>
+            <p data-i18n="hw_p">Assemblé et configuré avant livraison, avec panneau solaire haute durabilité, accu Li-Ion 18650, boîtier étanche et contrôle radio individuel.</p>
             <div class="tech-tags">
-              <span class="tag">IP66 / IP67</span>
-              <span class="tag">LoRa 868 MHz</span>
-              <span class="tag">Conforme CE / RED</span>
-              <span class="tag">LBT + AES-256</span>
+              <span class="tag" data-i18n="hw_t1">IP66 / IP67</span>
+              <span class="tag" data-i18n="hw_t2">LoRa 868 MHz</span>
+              <span class="tag" data-i18n="hw_t3">Conforme CE / RED</span>
+              <span class="tag" data-i18n="hw_t4">LBT + AES-256</span>
             </div>
           </div>
         </div>
 
         <div class="proof-card">
-          <div class="proof-media dashboard-shot" data-zoom-src="assets/dashboard-preview.jpg?v=2" data-zoom-title="Poste de pilotage web Kornati (carte LoRa, niveaux, relais et courbes RSSI/batterie)" role="button" tabindex="0" aria-label="Agrandir la capture du poste de pilotage Kornati">
-            <img src="assets/dashboard-preview.jpg?v=2" alt="Capture d'écran du poste de pilotage Kornati montrant la carte du réseau LoRa, les capteurs, les relais et l'historique batterie/RSSI" />
-            <span class="zoom-hint">🔍 Cliquer pour voir en grand</span>
+          <div class="proof-media dashboard-shot" data-zoom-src="assets/dashboard-preview.jpg?v=2" data-zoom-title="Poste de pilotage web Kornati (carte LoRa, niveaux, relais et courbes RSSI/batterie)" data-i18n-zoom="dash_zoom" role="button" tabindex="0" aria-label="Agrandir la capture du poste de pilotage Kornati" data-i18n-aria="dash_aria">
+            <img src="assets/dashboard-preview.jpg?v=2" alt="Capture d'écran du poste de pilotage Kornati montrant la carte du réseau LoRa, les capteurs, les relais et l'historique batterie/RSSI" data-i18n-alt="dash_alt" />
+            <span class="zoom-hint" data-i18n="zoom_hint_big">🔍 Cliquer pour voir en grand</span>
           </div>
           <div class="proof-body">
-            <h3>Une carte unique et lisible</h3>
-            <p>Visualisez sur PC ou smartphone l'état de tous vos points de mesure (niveaux d'eau, relais solaires, charge batterie, qualité radio RSSI/SNR) avec notifications instantanées.</p>
-            <a href="./telemetry/" target="_blank" rel="noopener noreferrer" class="proof-link">
+            <h3 data-i18n="dash_h">Une carte unique et lisible</h3>
+            <p data-i18n="dash_p">Visualisez sur PC ou smartphone l'état de tous vos points de mesure (niveaux d'eau, relais solaires, charge batterie, qualité radio RSSI/SNR) avec notifications instantanées.</p>
+            <a href="./telemetry/" target="_blank" rel="noopener noreferrer" class="proof-link" data-i18n="dash_link">
               Accéder au poste de pilotage client →
             </a>
             <div class="tech-tags">
-              <span class="tag">Carte interactive</span>
-              <span class="tag">Historique batterie &amp; RSSI</span>
-              <span class="tag">Notifications &amp; hors ligne</span>
-              <span class="tag">Cloisonnement RLS</span>
+              <span class="tag" data-i18n="dash_t1">Carte interactive</span>
+              <span class="tag" data-i18n="dash_t2">Historique batterie &amp; RSSI</span>
+              <span class="tag" data-i18n="dash_t3">Notifications &amp; hors ligne</span>
+              <span class="tag" data-i18n="dash_t4">Cloisonnement RLS</span>
             </div>
           </div>
         </div>
@@ -1430,9 +1524,9 @@
   <section id="modele">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Même en zone couverte par la 4G</span>
-        <h2>Pourquoi choisir Kornati face aux capteurs 4G ou LoRaWAN classiques ?</h2>
-        <p class="section-sub">
+        <span class="section-kicker" data-i18n="mod_kicker">Même en zone couverte par la 4G</span>
+        <h2 data-i18n="mod_h2">Pourquoi choisir Kornati face aux capteurs 4G ou LoRaWAN classiques ?</h2>
+        <p class="section-sub" data-i18n="mod_sub">
           Au-delà des zones blanches et des bâtiments métalliques, l'architecture Kornati élimine les abonnements facturés par capteur, l'éparpillement des applis et le risque de matériel bloqué (fin 2G/3G ou perte Internet).
         </p>
       </div>
@@ -1441,36 +1535,36 @@
         <table>
           <thead>
             <tr>
-              <th>Critère terrain</th>
-              <th>Capteur 4G / LoRaWAN SaaS</th>
-              <th class="col-kornati">Kornati (LoRa maillé autonome)</th>
+              <th data-i18n="tbl_h1">Critère terrain</th>
+              <th data-i18n="tbl_h2">Capteur 4G / LoRaWAN SaaS</th>
+              <th class="col-kornati" data-i18n="tbl_h3">Kornati (LoRa maillé autonome)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Modèle financier</strong></td>
-              <td>Matériel + cartes SIM et abonnement facturé par capteur chaque année</td>
-              <td class="col-kornati">0 € / mois à vie en local (option accès distant par site avec 6 mois offerts)</td>
+              <td><strong data-i18n="tbl_r1_c1">Modèle financier</strong></td>
+              <td data-i18n="tbl_r1_c2">Matériel + cartes SIM et abonnement facturé par capteur chaque année</td>
+              <td class="col-kornati" data-i18n="tbl_r1_c3">0 € / mois à vie en local (option accès distant par site avec 6 mois offerts)</td>
             </tr>
             <tr>
-              <td><strong>Vallon, bois et bâtiment métallique</strong></td>
-              <td>Zone blanche, blocage métallique ou seconde passerelle coûteuse</td>
-              <td class="col-kornati">Relais solaire multi-sauts avec bascule de secours automatique</td>
+              <td><strong data-i18n="tbl_r2_c1">Vallon, bois et bâtiment métallique</strong></td>
+              <td data-i18n="tbl_r2_c2">Zone blanche, blocage métallique ou seconde passerelle coûteuse</td>
+              <td class="col-kornati" data-i18n="tbl_r2_c3">Relais solaire multi-sauts avec bascule de secours automatique</td>
             </tr>
             <tr>
-              <td><strong>Applications et supervision</strong></td>
-              <td>Applis dispersées (une pour l'eau, une autre pour la météo ou les alarmes)</td>
-              <td class="col-kornati">Une carte unique : niveaux, sol, accès, batteries et alertes instantanées</td>
+              <td><strong data-i18n="tbl_r3_c1">Applications et supervision</strong></td>
+              <td data-i18n="tbl_r3_c2">Applis dispersées (une pour l'eau, une autre pour la météo ou les alarmes)</td>
+              <td class="col-kornati" data-i18n="tbl_r3_c3">Une carte unique : niveaux, sol, accès, batteries et alertes instantanées</td>
             </tr>
             <tr>
-              <td><strong>Ajout d'un capteur supplémentaire</strong></td>
-              <td>Nouvelle carte SIM ou nouvel abonnement mensuel par capteur</td>
-              <td class="col-kornati">Démarrez avec 1 ou 2 capteurs, ajoutez les suivants sans surcoût par capteur</td>
+              <td><strong data-i18n="tbl_r4_c1">Ajout d'un capteur supplémentaire</strong></td>
+              <td data-i18n="tbl_r4_c2">Nouvelle carte SIM ou nouvel abonnement mensuel par capteur</td>
+              <td class="col-kornati" data-i18n="tbl_r4_c3">Démarrez avec 1 ou 2 capteurs, ajoutez les suivants sans surcoût par capteur</td>
             </tr>
             <tr>
-              <td><strong>Pérennité et non-captivité</strong></td>
-              <td>Dépendant d'un opérateur (fin 2G/3G) et capteurs inutilisables sans abonnement</td>
-              <td class="col-kornati">Bande libre 868 MHz + bascule libre sur base locale SQLite à tout moment sans blocage</td>
+              <td><strong data-i18n="tbl_r5_c1">Pérennité et non-captivité</strong></td>
+              <td data-i18n="tbl_r5_c2">Dépendant d'un opérateur (fin 2G/3G) et capteurs inutilisables sans abonnement</td>
+              <td class="col-kornati" data-i18n="tbl_r5_c3">Bande libre 868 MHz + bascule libre sur base locale SQLite à tout moment sans blocage</td>
             </tr>
           </tbody>
         </table>
@@ -1478,29 +1572,29 @@
 
       <div class="formulas-grid">
         <div class="formula-card">
-          <div class="price-label">Formule 1 • 100 % locale (cloud-less)</div>
-          <div class="formula-price">0 € / mois à vie</div>
-          <p style="font-size: 0.9rem; color: var(--text-muted);">Vos données restent exclusivement sur votre site, collectées sur votre base locale (SQLite) sans aucun serveur externe.</p>
+          <div class="price-label" data-i18n="f1_lbl">Formule 1 • 100 % locale (cloud-less)</div>
+          <div class="formula-price" data-i18n="f1_price">0 € / mois à vie</div>
+          <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="f1_p">Vos données restent exclusivement sur votre site, collectées sur votre base locale (SQLite) sans aucun serveur externe.</p>
           <ul class="formula-list">
-            <li>Zéro abonnement, zéro carte SIM, zéro dépendance Internet</li>
-            <li>Consultation directe au bureau sur votre poste ou réseau local</li>
-            <li>Ajout illimité de capteurs sans frais récurrents</li>
+            <li data-i18n="f1_li1">Zéro abonnement, zéro carte SIM, zéro dépendance Internet</li>
+            <li data-i18n="f1_li2">Consultation directe au bureau sur votre poste ou réseau local</li>
+            <li data-i18n="f1_li3">Ajout illimité de capteurs sans frais récurrents</li>
           </ul>
-          <div class="formula-note">
+          <div class="formula-note" data-i18n="f1_note">
             Idéal si vous souhaitez tout garder en interne sans connexion Internet.
           </div>
         </div>
 
         <div class="formula-card featured">
-          <div class="price-label">Formule 2 • Option accès distant &amp; alertes (capteurs illimités)</div>
-          <div class="formula-price">6 mois offerts <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">puis par exploitation / site</span></div>
-          <p style="font-size: 0.9rem; color: var(--text-muted);">Suivez vos sites hors du bureau sur PC ou smartphone, avec hébergement sécurisé en Europe (RGPD) et notifications automatiques.</p>
+          <div class="price-label" data-i18n="f2_lbl">Formule 2 • Option accès distant &amp; alertes (capteurs illimités)</div>
+          <div class="formula-price" data-i18n-html="f2_price">6 mois offerts <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">puis par exploitation / site</span></div>
+          <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="f2_p">Suivez vos sites hors du bureau sur PC ou smartphone, avec hébergement sécurisé en Europe (RGPD) et notifications automatiques.</p>
           <ul class="formula-list">
-            <li><strong>Agriculture &amp; élevage :</strong> 15 € HT / mois (ou 150 € HT / an) par exploitation</li>
-            <li><strong>Collectivités (DECI) &amp; sécurité :</strong> 25 à 30 € HT / mois (ou 250 à 300 € HT / an) par site</li>
-            <li>Facturation forfaitaire par base : même tarif pour 2 ou 15 capteurs</li>
+            <li data-i18n-html="f2_li1"><strong>Agriculture &amp; élevage :</strong> 15 € HT / mois (ou 150 € HT / an) par exploitation</li>
+            <li data-i18n-html="f2_li2"><strong>Collectivités (DECI) &amp; sécurité :</strong> 25 à 30 € HT / mois (ou 250 à 300 € HT / an) par site</li>
+            <li data-i18n="f2_li3">Facturation forfaitaire par base : même tarif pour 2 ou 15 capteurs</li>
           </ul>
-          <div class="formula-note">
+          <div class="formula-note" data-i18n-html="f2_note">
             <strong>Sans prise d'otage :</strong> si vous arrêtez l'option après les 6 mois offerts, aucun capteur n'est bloqué. Votre réseau bascule gratuitement en mode local (0 € / mois).
           </div>
         </div>
@@ -1508,19 +1602,19 @@
 
       <div class="pricing-strip">
         <div class="price-card">
-          <div class="price-label">Étape 1 • Gratuit</div>
-          <h3>Étude radio et terrain</h3>
-          <p>Analyse topographique de votre parcelle ou site (relief, distances, obstacles) pour dimensionner le nombre exact de capteurs et relais nécessaires.</p>
+          <div class="price-label" data-i18n="st1_lbl">Étape 1 • Gratuit</div>
+          <h3 data-i18n="st1_h">Étude radio et terrain</h3>
+          <p data-i18n="st1_p">Analyse topographique de votre parcelle ou site (relief, distances, obstacles) pour dimensionner le nombre exact de capteurs et relais nécessaires.</p>
         </div>
         <div class="price-card featured">
-          <div class="price-label">Étape 2 • Sans risque (100 km autour de Rennes)</div>
-          <h3>Démonstration terrain 15 jours</h3>
-          <p>Pose rapide d'un kit de démonstration sur une cuve ou un accès isolé dans un rayon de 100 km autour de Rennes pour valider la portée réelle avant tout engagement.</p>
+          <div class="price-label" data-i18n="st2_lbl">Étape 2 • Sans risque (100 km autour de Rennes)</div>
+          <h3 data-i18n="st2_h">Démonstration terrain 15 jours</h3>
+          <p data-i18n="st2_p">Pose rapide d'un kit de démonstration sur une cuve ou un accès isolé dans un rayon de 100 km autour de Rennes pour valider la portée réelle avant tout engagement.</p>
         </div>
         <div class="price-card">
-          <div class="price-label">Étape 3 • Clé en main ou en kit</div>
-          <h3>Déploiement &amp; 6 mois d'accès offerts</h3>
-          <p>Pose du matériel prêt à l'emploi, paramétrage de votre carte de supervision et accompagnement dans un rayon de 100 km autour de Rennes (35, 22, 56, 44, 53, 50), ou kit expédié partout en France.</p>
+          <div class="price-label" data-i18n="st3_lbl">Étape 3 • Clé en main ou en kit</div>
+          <h3 data-i18n="st3_h">Déploiement &amp; 6 mois d'accès offerts</h3>
+          <p data-i18n="st3_p">Pose du matériel prêt à l'emploi, paramétrage de votre carte de supervision et accompagnement dans un rayon de 100 km autour de Rennes (35, 22, 56, 44, 53, 50), ou kit expédié partout en France.</p>
         </div>
       </div>
 
@@ -1537,33 +1631,33 @@
   <section id="contact" class="section-alt">
     <div class="container contact-grid">
       <div class="contact-info-box">
-        <span class="section-kicker">Parlons de votre terrain</span>
-        <h3>Démarrez par un échange simple (15 min)</h3>
-        <p>
+        <span class="section-kicker" data-i18n="cnt_kicker">Parlons de votre terrain</span>
+        <h3 data-i18n="cnt_h">Démarrez par un échange simple (15 min)</h3>
+        <p data-i18n="cnt_p">
           Expliquez-nous ce que vous souhaitez surveiller et où se situe votre site. Nous réalisons une première estimation de faisabilité radio gratuitement.
         </p>
 
         <ul class="info-list">
-          <li><span>📍</span><span><strong>Basé à Rennes (35) :</strong> pose en personne dans un rayon de 100 km (35, 22, 56, 44, 53, 50) et kits pré-configurés partout en France ou à l'international.</span></li>
-          <li><span>⚡</span><span><strong>Réponse sous 24 à 48h ouvrées</strong> directement par le concepteur technique du système.</span></li>
-          <li><span>🔒</span><span><strong>Aucun démarchage abusif :</strong> vos coordonnées servent uniquement à répondre à votre demande.</span></li>
+          <li data-i18n-html="cnt_li1"><span>📍</span><span><strong>Basé à Rennes (35) :</strong> pose en personne dans un rayon de 100 km (35, 22, 56, 44, 53, 50) et kits pré-configurés partout en France ou à l'international.</span></li>
+          <li data-i18n-html="cnt_li2"><span>⚡</span><span><strong>Réponse sous 24 à 48h ouvrées</strong> directement par le concepteur technique du système.</span></li>
+          <li data-i18n-html="cnt_li3"><span>🔒</span><span><strong>Aucun démarchage abusif :</strong> vos coordonnées servent uniquement à répondre à votre demande.</span></li>
         </ul>
 
         <div class="coverage-box">
           <div class="coverage-title">
-            <span>Zone d'intervention autour de Rennes</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--primary);">rayon 100 km</span>
+            <span data-i18n="cov_title">Zone d'intervention autour de Rennes</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--primary);" data-i18n="cov_radius">rayon 100 km</span>
           </div>
-          <div id="coverage-map" aria-label="Carte simple centrée sur Rennes avec un rayon de 100 km et les villes principales"></div>
+          <div id="coverage-map" aria-label="Carte simple centrée sur Rennes avec un rayon de 100 km et les villes principales" data-i18n-aria="cov_aria"></div>
           <div class="coverage-legend">
-            <span class="cov-item"><span class="cov-ring-100"></span> Pose en personne (rayon 100 km autour de Rennes)</span>
+            <span class="cov-item"><span class="cov-ring-100"></span> <span data-i18n="cov_legend">Pose en personne (rayon 100 km autour de Rennes)</span></span>
           </div>
         </div>
 
         <div class="founder-card">
-          <strong>Christopher Crovetto, fondateur de Kornati</strong>
-          Géomaticien (Master Télédétection) et concepteur de réseaux radio autonomes.<br />
-          Activité accompagnée au sein de la CAE Astrolabe (Rennes).
+          <strong data-i18n="fnd_name">Christopher Crovetto, fondateur de Kornati</strong>
+          <span data-i18n-html="fnd_bio">Géomaticien (Master Télédétection) et concepteur de réseaux radio autonomes.<br />
+          Activité accompagnée au sein de la CAE Astrolabe (Rennes).</span>
         </div>
       </div>
 
@@ -1576,56 +1670,56 @@
 
         <div class="form-row">
           <div class="field">
-            <label for="nom">Nom et prénom *</label>
-            <input type="text" id="nom" name="nom" required placeholder="Jean Dupont" />
+            <label for="nom" data-i18n="frm_nom_lbl">Nom et prénom *</label>
+            <input type="text" id="nom" name="nom" required placeholder="Jean Dupont" data-i18n-placeholder="frm_nom_ph" />
           </div>
           <div class="field">
-            <label for="organisation">Exploitation / mairie / entreprise</label>
-            <input type="text" id="organisation" name="organisation" placeholder="GAEC des Vallées / Commune de..." />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="field">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" required placeholder="vous@exemple.fr" />
-          </div>
-          <div class="field">
-            <label for="telephone">Téléphone (recommandé)</label>
-            <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" />
+            <label for="organisation" data-i18n="frm_org_lbl">Exploitation / mairie / entreprise</label>
+            <input type="text" id="organisation" name="organisation" placeholder="GAEC des Vallées / Commune de..." data-i18n-placeholder="frm_org_ph" />
           </div>
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label for="segment">Votre besoin principal *</label>
+            <label for="email" data-i18n="frm_email_lbl">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="vous@exemple.fr" data-i18n-placeholder="frm_email_ph" />
+          </div>
+          <div class="field">
+            <label for="telephone" data-i18n="frm_tel_lbl">Téléphone (recommandé)</label>
+            <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" data-i18n-placeholder="frm_tel_ph" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="segment" data-i18n="frm_seg_lbl">Votre besoin principal *</label>
             <select id="segment" name="segment" required>
-              <option value="" disabled selected>Sélectionnez un domaine...</option>
-              <option value="agriculture">Agriculture / élevage (cuves, abreuvoirs, sol)</option>
-              <option value="collectivite">Collectivité (réserves DECI, cours d'eau)</option>
-              <option value="securite">Sécurité / intrusion sites isolés (+ caméras solaires)</option>
-              <option value="sig_tactique">SIG tactique déconnecté / cartographie hors-ligne</option>
-              <option value="autre">Autre besoin de télémétrie off-grid</option>
+              <option value="" disabled selected data-i18n="frm_seg_0">Sélectionnez un domaine...</option>
+              <option value="agriculture" data-i18n="frm_seg_1">Agriculture / élevage (cuves, abreuvoirs, sol)</option>
+              <option value="collectivite" data-i18n="frm_seg_2">Collectivité (réserves DECI, cours d'eau)</option>
+              <option value="securite" data-i18n="frm_seg_3">Sécurité / intrusion sites isolés (+ caméras solaires)</option>
+              <option value="sig_tactique" data-i18n="frm_seg_4">SIG tactique déconnecté / cartographie hors-ligne</option>
+              <option value="autre" data-i18n="frm_seg_5">Autre besoin de télémétrie off-grid</option>
             </select>
           </div>
           <div class="field">
-            <label for="localisation">Commune / département / pays *</label>
-            <input type="text" id="localisation" name="localisation" required placeholder="Ex : Redon (35), Morbihan..." />
+            <label for="localisation" data-i18n="frm_loc_lbl">Commune / département / pays *</label>
+            <input type="text" id="localisation" name="localisation" required placeholder="Ex : Redon (35), Morbihan..." data-i18n-placeholder="frm_loc_ph" />
           </div>
         </div>
 
         <div class="field">
-          <label for="message">Décrivez brièvement votre site ou votre besoin *</label>
-          <textarea id="message" name="message" required placeholder="Ex : 2 abreuvoirs en fond de vallée à 1,5 km de la ferme sans 4G, ou besoin d'alerte véhicule sur un chemin d'accès..."></textarea>
+          <label for="message" data-i18n="frm_msg_lbl">Décrivez brièvement votre site ou votre besoin *</label>
+          <textarea id="message" name="message" required placeholder="Ex : 2 abreuvoirs en fond de vallée à 1,5 km de la ferme sans 4G, ou besoin d'alerte véhicule sur un chemin d'accès..." data-i18n-placeholder="frm_msg_ph"></textarea>
         </div>
 
-        <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">
+        <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;" data-i18n="frm_submit">
           Envoyer ma demande d'étude gratuite
         </button>
 
         <div id="form-status" class="form-status" role="alert"></div>
 
-        <p class="rgpd-note">
+        <p class="rgpd-note" data-i18n="frm_rgpd">
           En envoyant ce formulaire, vous acceptez que Kornati traite ces informations uniquement pour répondre à votre demande (RGPD). Aucun cookie publicitaire n'est déposé sur ce site.
         </p>
       </form>
@@ -1635,34 +1729,168 @@
   <!-- ==================== FOOTER ==================== -->
   <footer>
     <div class="container footer-inner">
-      <div>© <span id="year"></span> <strong>Kornati</strong> - Télémétrie solaire off-grid et cartographie souveraine (Rennes, Bretagne)</div>
+      <div data-i18n-html="ftr_copy">© <span id="year"></span> <strong>Kornati</strong> - Télémétrie solaire off-grid et cartographie souveraine (Rennes, Bretagne)</div>
       <div class="footer-links">
-        <a href="./telemetry/" target="_blank" rel="noopener noreferrer">Accès poste de pilotage</a>
-        <a id="open-legal">Mentions légales et confidentialité</a>
+        <a href="./telemetry/" target="_blank" rel="noopener noreferrer" data-i18n="ftr_dash">Accès poste de pilotage</a>
+        <a id="open-legal" data-i18n="ftr_legal">Mentions légales et confidentialité</a>
       </div>
     </div>
   </footer>
 
   <!-- Modal Mentions Légales (à compléter avec les infos CAPE Astrolabe dès signature) -->
   <dialog id="legal-dialog">
-    <h3>Mentions légales et données personnelles</h3>
-    <p><strong>Éditeur :</strong> projet Kornati, porté par Christopher Crovetto (Rennes, France), dans le cadre d'un contrat d'appui au projet d'entreprise (CAPE) au sein de la Coopérative d'Activités et d'Emploi Astrolabe (à compléter avec SIRET / adresse officielle dès signature).</p>
-    <p><strong>Hébergement :</strong> pages statiques hébergées via GitHub Pages ; base de données sécurisée hébergée sur Supabase.</p>
-    <p><strong>Données personnelles (RGPD) :</strong> les données saisies dans le formulaire de contact sont utilisées exclusivement pour traiter votre demande d'information ou de devis et ne sont jamais revendues. Ce site n'utilise aucun cookie traceur publicitaire. Pour exercer vos droits d'accès ou de suppression, écrivez à l'adresse de contact de Kornati.</p>
-    <button class="btn btn-outline btn-sm" id="close-legal" style="margin-top: 12px;">Fermer</button>
+    <h3 data-i18n="leg_h">Mentions légales et données personnelles</h3>
+    <p data-i18n-html="leg_p1"><strong>Éditeur :</strong> projet Kornati, porté par Christopher Crovetto (Rennes, France), dans le cadre d'un contrat d'appui au projet d'entreprise (CAPE) au sein de la Coopérative d'Activités et d'Emploi Astrolabe (à compléter avec SIRET / adresse officielle dès signature).</p>
+    <p data-i18n-html="leg_p2"><strong>Hébergement :</strong> pages statiques hébergées via GitHub Pages ; base de données sécurisée hébergée sur Supabase.</p>
+    <p data-i18n-html="leg_p3"><strong>Données personnelles (RGPD) :</strong> les données saisies dans le formulaire de contact sont utilisées exclusivement pour traiter votre demande d'information ou de devis et ne sont jamais revendues. Ce site n'utilise aucun cookie traceur publicitaire. Pour exercer vos droits d'accès ou de suppression, écrivez à l'adresse de contact de Kornati.</p>
+    <button class="btn btn-outline btn-sm" id="close-legal" style="margin-top: 12px;" data-i18n="leg_close">Fermer</button>
   </dialog>
 
   <!-- Lightbox images -->
-  <dialog id="lightbox-dialog" class="lightbox" aria-label="Aperçu agrandi">
+  <dialog id="lightbox-dialog" class="lightbox" aria-label="Aperçu agrandi" data-i18n-aria="lb_aria">
     <div class="lightbox-top">
       <strong id="lightbox-title"></strong>
-      <button type="button" class="lightbox-close" id="lightbox-close">Fermer (Échap)</button>
+      <button type="button" class="lightbox-close" id="lightbox-close" data-i18n="lb_close">Fermer (Échap)</button>
     </div>
     <img id="lightbox-img" src="" alt="" />
   </dialog>
 
-  <!-- ==================== SCRIPTS (SUPABASE + TRACKING RGPD) ==================== -->
+  <!-- ==================== SCRIPTS (I18N + SUPABASE + TRACKING RGPD) ==================== -->
+  <script src="assets/i18n.js"></script>
   <script>
+    // =========================================================================
+    // 0. GESTION MULTILINGUE (FR par défaut + EN / ES / PT)
+    // =========================================================================
+    const FR_ORIGIN = {
+      meta_title: document.title,
+      meta_desc: (document.querySelector('meta[name="description"]') || {}).content || '',
+      og_title: (document.querySelector('meta[property="og:title"]') || {}).content || '',
+      og_desc: (document.querySelector('meta[property="og:description"]') || {}).content || '',
+      frm_sending: 'Envoi en cours...',
+      msg_ok_hp: 'Merci ! Votre demande a bien été enregistrée.',
+      msg_cooldown: 'Une demande vient déjà d’être envoyée. Patientez une minute avant de renvoyer.',
+      msg_req: 'Merci de remplir tous les champs obligatoires (*).',
+      msg_len: 'Merci de détailler légèrement votre nom, localisation (2+ car.) et besoin (5+ car.).',
+      msg_email: 'Veuillez saisir une adresse email valide.',
+      msg_cfg: 'Configuration Supabase non renseignée dans index.html.',
+      msg_sent: 'Merci ! Votre demande a bien été transmise à Kornati. Nous revenons vers vous sous 24 à 48h.',
+      msg_err: 'Erreur technique lors de l’envoi. Assurez-vous que le script SQL Supabase est bien exécuté, ou réessayez dans un instant.'
+    };
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      FR_ORIGIN[el.dataset.i18n] = el.textContent;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      FR_ORIGIN[el.dataset.i18nHtml] = el.innerHTML;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      FR_ORIGIN[el.dataset.i18nPlaceholder] = el.getAttribute('placeholder') || '';
+    });
+    document.querySelectorAll('[data-i18n-zoom]').forEach(el => {
+      FR_ORIGIN[el.dataset.i18nZoom] = el.getAttribute('data-zoom-title') || '';
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      FR_ORIGIN[el.dataset.i18nAlt] = el.getAttribute('alt') || '';
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      FR_ORIGIN[el.dataset.i18nAria] = el.getAttribute('aria-label') || '';
+    });
+
+    const ALL_LANGS = { fr: FR_ORIGIN, ...(window.KORNATI_I18N || {}) };
+    let currentLang = 'fr';
+
+    function t(key) {
+      const dict = ALL_LANGS[currentLang] || FR_ORIGIN;
+      return dict[key] !== undefined ? dict[key] : (FR_ORIGIN[key] || '');
+    }
+
+    function applyLanguage(lang, syncUrl) {
+      const next = ALL_LANGS[lang] ? lang : 'fr';
+      currentLang = next;
+      const dict = ALL_LANGS[next];
+
+      document.documentElement.lang = next;
+      if (dict.meta_title) document.title = dict.meta_title;
+      const setMeta = (sel, val) => { const m = document.querySelector(sel); if (m && val) m.setAttribute('content', val); };
+      setMeta('meta[name="description"]', dict.meta_desc);
+      setMeta('meta[property="og:title"]', dict.og_title);
+      setMeta('meta[property="og:description"]', dict.og_desc);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (dict[el.dataset.i18n] !== undefined) el.textContent = dict[el.dataset.i18n];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        if (dict[el.dataset.i18nHtml] !== undefined) el.innerHTML = dict[el.dataset.i18nHtml];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        if (dict[el.dataset.i18nPlaceholder] !== undefined) el.setAttribute('placeholder', dict[el.dataset.i18nPlaceholder]);
+      });
+      document.querySelectorAll('[data-i18n-zoom]').forEach(el => {
+        if (dict[el.dataset.i18nZoom] !== undefined) el.setAttribute('data-zoom-title', dict[el.dataset.i18nZoom]);
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        if (dict[el.dataset.i18nAlt] !== undefined) el.setAttribute('alt', dict[el.dataset.i18nAlt]);
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        if (dict[el.dataset.i18nAria] !== undefined) el.setAttribute('aria-label', dict[el.dataset.i18nAria]);
+      });
+
+      const yr = document.getElementById('year');
+      if (yr) yr.textContent = new Date().getFullYear();
+
+      const langBadge = document.getElementById('lang-current');
+      if (langBadge) langBadge.textContent = next.toUpperCase();
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        const active = opt.dataset.lang === next;
+        opt.classList.toggle('active', active);
+        opt.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      try { localStorage.setItem('kornati_lang', next); } catch (_) {}
+      if (syncUrl) {
+        try {
+          const url = new URL(window.location.href);
+          if (next === 'fr') url.searchParams.delete('lang');
+          else url.searchParams.set('lang', next);
+          window.history.replaceState({}, '', url.toString());
+        } catch (_) {}
+      }
+    }
+
+    const langToggle = document.getElementById('lang-toggle');
+    const langMenu = document.getElementById('lang-menu');
+    function closeLangMenu() {
+      if (!langMenu || !langToggle) return;
+      langMenu.classList.remove('open');
+      langToggle.setAttribute('aria-expanded', 'false');
+    }
+    if (langToggle && langMenu) {
+      langToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = langMenu.classList.toggle('open');
+        langToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.dataset.lang, true);
+          closeLangMenu();
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.lang-switcher')) closeLangMenu();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLangMenu();
+      });
+    }
+
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    let savedLang = null;
+    try { savedLang = localStorage.getItem('kornati_lang'); } catch (_) {}
+    const initLang = (urlLang && ALL_LANGS[urlLang.toLowerCase()]) ? urlLang.toLowerCase()
+                   : (savedLang && ALL_LANGS[savedLang]) ? savedLang
+                   : 'fr';
+    applyLanguage(initLang, false);
     // =========================================================================
     // CONFIGURATION SUPABASE : branchée sur le projet Kornati existant
     // (Remplace ces 2 valeurs si tu crées un projet Supabase séparé)
@@ -1789,7 +2017,7 @@
 
       // Vérification Honeypot (anti-bot)
       if (document.getElementById('website_url').value.trim() !== '') {
-        showStatus('success', 'Merci ! Votre demande a bien été enregistrée.');
+        showStatus('success', t('msg_ok_hp'));
         form.reset();
         return;
       }
@@ -1797,7 +2025,7 @@
       // Anti-spam simple (cooldown 60 secondes)
       const lastSubmit = Number(localStorage.getItem('kornati_last_submit') || 0);
       if (Date.now() - lastSubmit < 60000) {
-        showStatus('error', 'Une demande vient déjà d’être envoyée. Patientez une minute avant de renvoyer.');
+        showStatus('error', t('msg_cooldown'));
         return;
       }
 
@@ -1811,27 +2039,27 @@
       const message = document.getElementById('message').value.trim();
 
       if (!nom || !email || !segment || !localisation || !message) {
-        showStatus('error', 'Merci de remplir tous les champs obligatoires (*).');
+        showStatus('error', t('msg_req'));
         return;
       }
 
       if (nom.length < 2 || localisation.length < 2 || message.length < 5) {
-        showStatus('error', 'Merci de détailler légèrement votre nom, localisation (2+ car.) et besoin (5+ car.).');
+        showStatus('error', t('msg_len'));
         return;
       }
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showStatus('error', 'Veuillez saisir une adresse email valide.');
+        showStatus('error', t('msg_email'));
         return;
       }
 
       if (!supabaseClient) {
-        showStatus('error', 'Configuration Supabase non renseignée dans index.html.');
+        showStatus('error', t('msg_cfg'));
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Envoi en cours...';
+      submitBtn.textContent = t('frm_sending');
 
       try {
         const meta = getSourceMeta();
@@ -1852,14 +2080,14 @@
         if (error) throw error;
 
         localStorage.setItem('kornati_last_submit', String(Date.now()));
-        showStatus('success', 'Merci ! Votre demande a bien été transmise à Kornati. Nous revenons vers vous sous 24 à 48h.');
+        showStatus('success', t('msg_sent'));
         form.reset();
       } catch (err) {
         console.error('Supabase insert error:', err);
-        showStatus('error', 'Erreur technique lors de l’envoi. Assurez-vous que le script SQL Supabase est bien exécuté, ou réessayez dans un instant.');
+        showStatus('error', t('msg_err'));
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Envoyer ma demande d’étude gratuite';
+        submitBtn.textContent = t('frm_submit');
       }
     });
 
