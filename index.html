@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kornati : télémétrie solaire off-grid et surveillance sans abonnement</title>
-  <meta name="description" content="Surveillez vos cuves, abreuvoirs, réserves DECI et accès isolés en zone blanche grâce au réseau radio LoRa maillé solaire Kornati. Zéro carte SIM, zéro abonnement opérateur, souveraineté totale." />
+  <title>Kornati : télémétrie solaire off-grid, 0 € / mois en local</title>
+  <meta name="description" content="Surveillez vos cuves, abreuvoirs, réserves DECI et accès isolés en zone blanche grâce au réseau radio LoRa maillé solaire Kornati. Version locale à 0 €/mois à vie, accès distant optionnel par exploitation (6 mois offerts)." />
   <meta name="theme-color" content="#F0F0E4" />
 
   <link rel="icon" type="image/png" href="assets/favicon-k.png" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kornati.github.io/" />
   <meta property="og:title" content="Kornati : télémétrie solaire off-grid et sécurité en zone blanche" />
-  <meta property="og:description" content="Rendre visible, cartographiable et pilotable l'isolé. Réseau radio LoRa maillé solaire, sans 4G ni abonnement mensuel." />
+  <meta property="og:description" content="Rendre visible, cartographiable et pilotable l'isolé. Réseau radio LoRa maillé solaire : 0 €/mois en local à vie, accès distant en option." />
   <meta property="og:image" content="https://kornati.github.io/assets/mesh-territoire.png" />
 
   <!-- Polices Google Fonts -->
@@ -816,6 +816,63 @@
     .price-card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--bg-dark); }
     .price-card p { font-size: 0.9rem; color: var(--text-muted); }
 
+    /* Grille des 2 formules (Local 0 € vs Option Accès Distant) */
+    .formulas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 28px;
+    }
+    .formula-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .formula-card.featured {
+      border-color: var(--primary-bright);
+      box-shadow: 0 10px 26px rgba(247, 96, 25, 0.08);
+    }
+    .formula-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--bg-dark);
+    }
+    .formula-card.featured .formula-price { color: var(--primary); }
+    .formula-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: auto;
+    }
+    .formula-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 4px 0 6px;
+    }
+    .formula-list li {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      padding-left: 18px;
+      position: relative;
+    }
+    .formula-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
     /* ==================== CONTACT FORM ==================== */
     .contact-grid {
       display: grid;
@@ -1037,7 +1094,7 @@
 
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 1020px) {
-      .hero-grid, .constat-grid, .cards-3, .proof-grid, .contact-grid, .pricing-strip {
+      .hero-grid, .constat-grid, .cards-3, .proof-grid, .contact-grid, .pricing-strip, .formulas-grid {
         grid-template-columns: 1fr;
       }
       .pillars-grid { grid-template-columns: 1fr 1fr; }
@@ -1092,7 +1149,7 @@
           <span class="badge-dot"></span>
           Télémétrie radio LoRa solaire • 100 % autonome
         </div>
-        <h1>Rendre visible et pilotable <span>l’isolé</span>, sans 4G ni abonnement.</h1>
+        <h1>Rendre visible et pilotable <span>l’isolé</span>, sans 4G ni abonnement imposé.</h1>
         <p class="hero-lead">
           Kornati déploie des capteurs radio LoRa longue portée (868 MHz) 100 % autonomes à l'énergie solaire pour surveiller vos cuves, abreuvoirs, parcelles et accès isolés, même en fond de vallon boisé, dans un bâtiment métallique ou en zone blanche totale, sans réseau mobile ni passerelle Internet imposée.
         </p>
@@ -1104,7 +1161,7 @@
         <div class="hero-specs">
           <div class="spec-item">
             <strong class="mono">0 € / mois</strong>
-            <span>Zéro forfait SIM ni licence cloud imposée</span>
+            <span>En local à vie (accès distant en option, 6 mois offerts)</span>
           </div>
           <div class="spec-item">
             <strong class="mono">Multi-sauts</strong>
@@ -1274,8 +1331,8 @@
           <p>Si une colline, un talus ou un bois masque la liaison directe, un relais solaire intermédiaire achemine le signal, avec bascule de secours automatique.</p>
         </div>
         <div class="pillar">
-          <h4>Base locale ou accès distant</h4>
-          <p>Zéro abonnement imposé : vos données sont collectées sur votre base locale (SQLite) sans Internet, ou sur votre espace privé sécurisé (comptes dédiés et accès cloisonnés).</p>
+          <h4>Mode local (0 €) ou accès distant</h4>
+          <p>En local sur votre base SQLite : 0 € / mois à vie sans Internet. En option hors du bureau : accès web/smartphone sécurisé (6 mois offerts puis forfait par exploitation).</p>
         </div>
         <div class="pillar">
           <h4>Autonomie 4 saisons</h4>
@@ -1283,7 +1340,7 @@
         </div>
         <div class="pillar">
           <h4>Architecture modulaire</h4>
-          <p>Démarrez avec une base et 1 ou 2 capteurs, puis ajoutez de nouveaux points de mesure ou relais à tout moment sans surcoût mensuel ni nouvelle carte SIM.</p>
+          <p>Démarrez avec une base et 1 ou 2 capteurs, puis ajoutez de nouveaux points de mesure ou relais à tout moment sans surcoût par capteur ni nouvelle carte SIM.</p>
         </div>
       </div>
     </div>
@@ -1376,7 +1433,7 @@
         <span class="section-kicker">Même en zone couverte par la 4G</span>
         <h2>Pourquoi choisir Kornati face aux capteurs 4G ou LoRaWAN classiques ?</h2>
         <p class="section-sub">
-          Au-delà des zones blanches et des bâtiments métalliques, l'architecture Kornati supprime les abonnements récurrents, l'éparpillement des applis et le risque de coupure réseau (fin 2G/3G ou coupure Internet).
+          Au-delà des zones blanches et des bâtiments métalliques, l'architecture Kornati élimine les abonnements facturés par capteur, l'éparpillement des applis et le risque de matériel bloqué (fin 2G/3G ou perte Internet).
         </p>
       </div>
 
@@ -1392,8 +1449,8 @@
           <tbody>
             <tr>
               <td><strong>Modèle financier</strong></td>
-              <td>Matériel + cartes SIM, licences cloud annuelles et facturation par capteur</td>
-              <td class="col-kornati">Vous achetez votre équipement une seule fois, 0 € d'abonnement télécom</td>
+              <td>Matériel + cartes SIM et abonnement facturé par capteur chaque année</td>
+              <td class="col-kornati">0 € / mois à vie en local (option accès distant par site avec 6 mois offerts)</td>
             </tr>
             <tr>
               <td><strong>Vallon, bois et bâtiment métallique</strong></td>
@@ -1407,16 +1464,46 @@
             </tr>
             <tr>
               <td><strong>Ajout d'un capteur supplémentaire</strong></td>
-              <td>Nouvelle carte SIM ou palier SaaS plus élevé</td>
-              <td class="col-kornati">Démarrez avec 1 ou 2 capteurs, ajoutez les suivants sans surcoût mensuel</td>
+              <td>Nouvelle carte SIM ou nouvel abonnement mensuel par capteur</td>
+              <td class="col-kornati">Démarrez avec 1 ou 2 capteurs, ajoutez les suivants sans surcoût par capteur</td>
             </tr>
             <tr>
-              <td><strong>Pérennité et coupure Internet</strong></td>
-              <td>Dépendant d'un opérateur (fin 2G/3G) et perte d'accès si coupure Internet</td>
-              <td class="col-kornati">Bande libre 868 MHz + base locale SQLite (hors ligne possible) ou accès distant sécurisé</td>
+              <td><strong>Pérennité et non-captivité</strong></td>
+              <td>Dépendant d'un opérateur (fin 2G/3G) et capteurs inutilisables sans abonnement</td>
+              <td class="col-kornati">Bande libre 868 MHz + bascule libre sur base locale SQLite à tout moment sans blocage</td>
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <div class="price-label">Formule 1 • 100 % locale (cloud-less)</div>
+          <div class="formula-price">0 € / mois à vie</div>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Vos données restent exclusivement sur votre site, collectées sur votre base locale (SQLite) sans aucun serveur externe.</p>
+          <ul class="formula-list">
+            <li>Zéro abonnement, zéro carte SIM, zéro dépendance Internet</li>
+            <li>Consultation directe au bureau sur votre poste ou réseau local</li>
+            <li>Ajout illimité de capteurs sans frais récurrents</li>
+          </ul>
+          <div class="formula-note">
+            Idéal si vous souhaitez tout garder en interne sans connexion Internet.
+          </div>
+        </div>
+
+        <div class="formula-card featured">
+          <div class="price-label">Formule 2 • Option accès distant &amp; alertes (capteurs illimités)</div>
+          <div class="formula-price">6 mois offerts <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">puis par exploitation / site</span></div>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Suivez vos sites hors du bureau sur PC ou smartphone, avec hébergement sécurisé en Europe (RGPD) et notifications automatiques.</p>
+          <ul class="formula-list">
+            <li><strong>Agriculture &amp; élevage :</strong> 15 € HT / mois (ou 150 € HT / an) par exploitation</li>
+            <li><strong>Collectivités (DECI) &amp; sécurité :</strong> 25 à 30 € HT / mois (ou 250 à 300 € HT / an) par site</li>
+            <li>Facturation forfaitaire par base : même tarif pour 2 ou 15 capteurs</li>
+          </ul>
+          <div class="formula-note">
+            <strong>Sans prise d'otage :</strong> si vous arrêtez l'option après les 6 mois offerts, aucun capteur n'est bloqué. Votre réseau bascule gratuitement en mode local (0 € / mois).
+          </div>
+        </div>
       </div>
 
       <div class="pricing-strip">
@@ -1431,9 +1518,9 @@
           <p>Pose rapide d'un kit de démonstration sur une cuve ou un accès isolé dans un rayon de 100 km autour de Rennes pour valider la portée réelle avant tout engagement.</p>
         </div>
         <div class="price-card">
-          <div class="price-label">Étape 3 • Achat sec</div>
-          <h3>Pose clé en main ou en kit</h3>
-          <p>Pose du matériel prêt à l'emploi, paramétrage de votre carte de supervision et accompagnement dans un rayon de 100 km autour de Rennes (35, 22, 56, 44, 53, 50), ou expédition pré-configurée partout en France.</p>
+          <div class="price-label">Étape 3 • Clé en main ou en kit</div>
+          <h3>Déploiement &amp; 6 mois d'accès offerts</h3>
+          <p>Pose du matériel prêt à l'emploi, paramétrage de votre carte de supervision et accompagnement dans un rayon de 100 km autour de Rennes (35, 22, 56, 44, 53, 50), ou kit expédié partout en France.</p>
         </div>
       </div>
 
